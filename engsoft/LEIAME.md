@@ -21,7 +21,7 @@ estiver noutro lugar, defina `CHROME=/caminho/do/chrome`. Os nomes do grupo vão
 |---|---|
 | Arquitetura | Modelo C4 e 8 ADRs em [`projeto/jogo/docs/arquitetura`](../projeto/jogo/docs/arquitetura/ARQUITETURA.md) |
 | Arquitetura × Qualidade | Regras de arquitetura como testes: [`servidor/testes/test_arquitetura.py`](../projeto/jogo/servidor/testes/test_arquitetura.py) e [`cliente/src/arquitetura.teste.mjs`](../projeto/jogo/cliente/src/arquitetura.teste.mjs); manifesto de migrações publicadas (`servidor/sql/PUBLICADAS.sha256`) |
-| Qualidade | Ruff no servidor (`servidor/ruff.toml`), cobertura nos dois lados com catraca no cliente, complexidade (radon) no resumo do CI: [`.github/workflows/ci.yml`](../.github/ci-do-repositorio-completo.yml) e [`QUALIDADE.md`](../projeto/jogo/docs/qualidade/QUALIDADE.md) |
+| Qualidade | Ruff no servidor (`servidor/ruff.toml`), cobertura nos dois lados com catraca no cliente, complexidade (radon) no resumo do CI: [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) e [`QUALIDADE.md`](../projeto/jogo/docs/qualidade/QUALIDADE.md) |
 | Erosão corrigida | `ui/progresso.ts` e `jogo/pvpve/lobby.ts` deixaram de ter `fetch` próprio; tudo passa pelo `api.ts` |
 | Evolução | [`evolucao/medir.py`](evolucao/medir.py) mede v1, v2, v3 e a versão atual com a mesma régua → `evolucao/evolucao.md` |
 | Demonstração | [`demo/erosao.sh`](demo/erosao.sh) roda a regra "só o api.ts faz HTTP" na v3 publicada (falha) e no código atual (passa) |

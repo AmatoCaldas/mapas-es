@@ -1,0 +1,89 @@
+/* Perfil: cabeçalho com retrato e XP, cartões de estatística e histórico. */
+.tela-perfil .perfil-corpo { display: flex; flex-direction: column; gap: 22px; max-width: 1320px; width: 100%; margin: 0 auto; }
+.busca-perfil { display: flex; gap: 10px; align-items: center; }
+.busca-perfil input { width: 220px; padding: 7px 10px; font-size: 14px; }
+
+.perfil-cabecalho { display: flex; align-items: center; gap: 28px; padding: 18px 26px;
+  background: radial-gradient(circle at 8% 50%, #f5a13a26, transparent 34%), var(--painel); }
+.perfil-retrato { width: 128px; height: 128px; flex: none; background:
+  radial-gradient(ellipse at 50% 92%, #00000066 0 22%, transparent 23%), repeating-conic-gradient(#ffffff06 0 25%, transparent 0 50%) 0 0 / 12px 12px, var(--painel-2);
+  box-shadow: 0 0 0 3px var(--borda), 0 0 0 6px var(--sombra); }
+.perfil-nome { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.perfil-nome h2 { font-size: var(--fp2); letter-spacing: calc(var(--px-fonte) * 1); color: var(--texto); text-shadow: 0 3px 0 var(--sombra);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.perfil-nome p { margin: 0; }
+.perfil-nome .texto { color: var(--texto); }
+.xp { display: flex; align-items: center; gap: 14px; margin-top: 6px; max-width: 520px; }
+.selo-nivel { width: 46px; height: 46px; display: grid; place-items: center; font-size: 22px; font-weight: 700; color: var(--tinta);
+  background: var(--ouro); box-shadow: inset 0 -4px 0 var(--ouro-escuro), inset 0 3px 0 #ffffff66, 0 0 0 3px var(--sombra);
+  clip-path: polygon(0 12%, 12% 12%, 12% 0, 88% 0, 88% 12%, 100% 12%, 100% 88%, 88% 88%, 88% 100%, 12% 100%, 12% 88%, 0 88%); }
+.xp-barra { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.xp-barra small .tag { margin-left: 6px; font-size: 9px; }
+
+.perfil-estatisticas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 22px; }
+.cartao-estat { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px 14px 20px; min-height: 104px;
+  animation: tela-entra var(--medio) var(--curva) both; }
+.cartao-estat:nth-child(2) { animation-delay: 40ms; } .cartao-estat:nth-child(3) { animation-delay: 80ms; }
+.cartao-estat:nth-child(4) { animation-delay: 120ms; } .cartao-estat:nth-child(5) { animation-delay: 160ms; }
+.cartao-estat:nth-child(6) { animation-delay: 200ms; } .cartao-estat:nth-child(7) { animation-delay: 240ms; }
+.cartao-estat:nth-child(8) { animation-delay: 280ms; }
+.cartao-estat::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--acento, var(--borda)); }
+.cartao-estat .rotulo { font-family: var(--fonte-titulo); font-size: var(--fp1); letter-spacing: calc(var(--px-fonte) * 3); text-transform: uppercase; color: var(--apagado); }
+.cartao-estat .valor { font-size: clamp(26px, 2.4vw, 34px); line-height: 1.15; color: var(--acento-texto, var(--texto)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cartao-estat small { color: var(--apagado); font-size: 12.5px; }
+.cartao-estat abbr { text-decoration: underline dotted; cursor: help; }
+.c-vitoria { --acento: var(--suporte); --acento-texto: #7ee89b; }
+.c-derrota { --acento: var(--ataque); --acento-texto: #ff9cad; }
+.c-taxa { --acento: var(--ouro); --acento-texto: var(--ouro-claro); }
+.c-taxa .barra-px { margin-top: 8px; height: 10px; }
+.c-dano { --acento: var(--brasa); }
+.c-cura { --acento: var(--suporte); }
+.c-abates { --acento: var(--perigo); }
+.c-carta { --acento: var(--epico); }
+.c-carta .valor { font-family: var(--fonte-titulo); font-size: var(--fp1); padding-top: 4px; }
+.categoria { font-weight: 700; }
+.categoria.ataque { color: #ff8da0; } .categoria.defesa { color: #8cc4f2; } .categoria.suporte { color: #7ee89b; }
+
+.perfil-historico { padding: 16px 20px 10px; }
+.perfil-historico.vazio { display: flex; align-items: center; gap: 16px; color: var(--apagado); }
+.tabela-rolagem { overflow-x: auto; }
+.perfil-historico table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.perfil-historico th { text-align: left; font: 700 11px var(--fonte-texto); letter-spacing: .14em; text-transform: uppercase; color: var(--apagado);
+  padding: 4px 10px 8px; background: var(--painel-2); }
+.perfil-historico td { padding: 8px 10px; border-top: 2px dotted #514a8a66; white-space: nowrap; }
+.perfil-historico tbody tr { transition: background var(--rapido); }
+.perfil-historico tbody tr:hover { background: #ffffff08; }
+.ponto-regiao { display: inline-block; width: 9px; height: 9px; margin-right: 8px; background: var(--cor-regiao); box-shadow: 0 0 0 2px var(--sombra); }
+
+/* abandono (v3): 9 cartões ficam 3×3 */
+.perfil-estatisticas:has(.c-abandono) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.c-abandono { --acento: var(--suporte); --acento-texto: #7ee89b; cursor: help; }
+.c-abandono.atencao { --acento: var(--ouro); --acento-texto: var(--ouro-claro); }
+.c-abandono.ruim { --acento: var(--perigo); --acento-texto: #ff9cad; }
+
+@media (max-width: 1100px) { .perfil-estatisticas, .perfil-estatisticas:has(.c-abandono) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+@media (max-width: 760px) {
+  .tela-perfil .perfil-corpo { gap: 14px; }
+  .busca-perfil input { flex: 1; width: auto; min-width: 0; font-size: 16px; }
+  .busca-perfil button { min-height: 44px; }
+  .perfil-cabecalho { flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 14px 12px; }
+  .perfil-retrato { width: 96px; height: 96px; }
+  .perfil-retrato .retrato { --t: 96px !important; }   /* o retrato vem com --t:128px inline */
+  .c-abandono small.apagado { display: none; }
+  .perfil-nome { align-items: center; width: 100%; }
+  .perfil-nome h2 { font-size: var(--fp2); max-width: 100%; }
+  .xp { width: 100%; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .xp-barra { flex: 1 1 160px; }
+  .perfil-ouro { font-size: 20px; }
+  .perfil-estatisticas, .perfil-estatisticas:has(.c-abandono) { gap: 12px; }
+  .cartao-estat { min-height: 0; padding: 10px 10px 10px 14px; }
+  .cartao-estat .rotulo { font-size: var(--fp1); letter-spacing: calc(var(--px-fonte) * 2); }
+  .cartao-estat .valor { font-size: 24px; }
+  .c-carta .valor { font-size: var(--fp1); }
+  .c-carta { grid-column: 1 / -1; }
+  .perfil-historico { padding: 12px 8px 8px; }
+  .perfil-historico table { font-size: 13px; }
+  .perfil-historico td, .perfil-historico th { padding-left: 6px; padding-right: 6px; }
+}
+.perfil-ouro { display: inline-flex; align-items: center; gap: 8px; font-size: 24px; color: var(--ouro-claro); text-shadow: 0 3px 0 var(--sombra); }

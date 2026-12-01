@@ -1,0 +1,241 @@
+{
+ "explosao": {
+  "quadro": 32,
+  "quadros": 8,
+  "fps": 14,
+  "loop": false,
+  "centro": [
+   16,
+   16
+  ]
+ },
+ "chamas_chao": {
+  "quadro": 32,
+  "quadros": 4,
+  "fps": 8,
+  "loop": true,
+  "centro": [
+   16,
+   16
+  ]
+ },
+ "gelo_chao": {
+  "quadro": 32,
+  "quadros": 1,
+  "fps": 1,
+  "loop": false,
+  "centro": [
+   16,
+   16
+  ]
+ },
+ "raio": {
+  "quadro": 32,
+  "quadros": 6,
+  "fps": 14,
+  "loop": false,
+  "centro": [
+   16,
+   26
+  ]
+ },
+ "corrente": {
+  "quadro": 32,
+  "quadros": 4,
+  "fps": 16,
+  "loop": true,
+  "centro": [
+   16,
+   16
+  ],
+  "pivo": [
+   0,
+   16
+  ],
+  "direcao": "direita"
+ },
+ "muralha": {
+  "quadro": 32,
+  "quadros": 1,
+  "fps": 1,
+  "loop": false,
+  "centro": [
+   16,
+   16
+  ]
+ },
+ "fumaca": {
+  "quadro": 32,
+  "quadros": 4,
+  "fps": 6,
+  "loop": true,
+  "centro": [
+   16,
+   16
+  ]
+ },
+ "domo": {
+  "quadro": 64,
+  "quadros": 6,
+  "fps": 10,
+  "loop": false,
+  "centro": [
+   32,
+   44
+  ]
+ },
+ "teleporte": {
+  "quadro": 32,
+  "quadros": 8,
+  "fps": 14,
+  "loop": false,
+  "centro": [
+   16,
+   27
+  ]
+ },
+ "raizes": {
+  "quadro": 32,
+  "quadros": 4,
+  "fps": 10,
+  "loop": false,
+  "centro": [
+   16,
+   26
+  ]
+ },
+ "cura_area": {
+  "quadro": 32,
+  "quadros": 6,
+  "fps": 10,
+  "loop": false,
+  "centro": [
+   16,
+   24
+  ]
+ },
+ "espelho": {
+  "quadro": 32,
+  "quadros": 4,
+  "fps": 8,
+  "loop": true,
+  "centro": [
+   16,
+   26
+  ]
+ },
+ "varredura": {
+  "quadro": 64,
+  "quadros": 5,
+  "fps": 18,
+  "loop": false,
+  "centro": [
+   32,
+   32
+  ],
+  "pivo": [
+   32,
+   32
+  ],
+  "direcao": "direita"
+ },
+ "giro": {
+  "quadro": 64,
+  "quadros": 6,
+  "fps": 18,
+  "loop": false,
+  "centro": [
+   32,
+   38
+  ]
+ },
+ "impacto": {
+  "quadro": 32,
+  "quadros": 4,
+  "fps": 16,
+  "loop": false,
+  "centro": [
+   16,
+   16
+  ]
+ },
+ "estocada": {
+  "quadro": 32,
+  "quadros": 4,
+  "fps": 18,
+  "loop": false,
+  "centro": [
+   16,
+   16
+  ],
+  "pivo": [
+   0,
+   16
+  ],
+  "direcao": "direita"
+ },
+ "projetil_flecha": {
+  "quadro": 32,
+  "quadros": 1,
+  "fps": 1,
+  "loop": false,
+  "centro": [
+   16,
+   16
+  ],
+  "pivo": [
+   16,
+   16
+  ],
+  "angulos": [
+   0.0,
+   26.57,
+   45.0,
+   63.43,
+   90.0,
+   116.57,
+   135.0,
+   153.43,
+   180.0,
+   206.57,
+   225.0,
+   243.43,
+   270.0,
+   296.57,
+   315.0,
+   333.43
+  ]
+ },
+ "projetil_magico": {
+  "quadro": 32,
+  "quadros": 4,
+  "fps": 12,
+  "loop": true,
+  "centro": [
+   16,
+   16
+  ],
+  "pivo": [
+   16,
+   16
+  ],
+  "angulos": [
+   0.0,
+   26.57,
+   45.0,
+   63.43,
+   90.0,
+   116.57,
+   135.0,
+   153.43,
+   180.0,
+   206.57,
+   225.0,
+   243.43,
+   270.0,
+   296.57,
+   315.0,
+   333.43
+  ]
+ }
+}

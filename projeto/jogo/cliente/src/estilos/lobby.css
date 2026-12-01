@@ -1,0 +1,157 @@
+/* Lobby: modo, classe, região, tempo de turno e partidas abertas. */
+.tela-lobby { gap: 14px; padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+.tela-lobby .chip .retrato { --t: 24px; margin: -4px 0; }
+.lobby-grade { display: grid; grid-template-columns: minmax(0, 1fr) clamp(270px, 24vw, 370px); gap: 30px; flex: none; }
+.lobby-principal { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.lobby-principal section .titulo-secao { margin-bottom: 10px; }
+
+
+/* ---------------------------------------------------------------- cartões de opção (radio) */
+.cartao-opcao {
+  --bg: var(--painel); --fg: var(--texto); --cor-borda: var(--borda);
+  display: flex; gap: 12px; text-align: left; font-weight: 400; letter-spacing: 0; padding: 12px 14px;
+  box-shadow: var(--moldura); background: var(--bg); color: var(--fg); filter: none;
+  transition: transform var(--rapido) var(--curva), background var(--rapido);
+}
+.cartao-opcao:hover:not([aria-disabled="true"]) { transform: translateY(-3px); filter: none; --cor-borda: #7a72b8; }
+.cartao-opcao:active:not([aria-disabled="true"]) { transform: translateY(1px); box-shadow: var(--moldura); }
+.cartao-opcao[aria-checked="true"] { --cor-borda: var(--ouro); --bg: #2f2944; }
+.cartao-opcao[aria-checked="true"]::after { /* selo de escolhido no canto */
+  content: ""; position: absolute; top: -9px; right: -9px; width: 18px; height: 18px; background: var(--ouro);
+  box-shadow: 0 0 0 3px var(--sombra);
+  clip-path: polygon(0 50%, 17% 50%, 17% 67%, 33% 67%, 33% 50%, 50% 50%, 50% 33%, 67% 33%, 67% 17%, 83% 17%, 83% 0, 100% 0, 100% 33%, 83% 33%, 83% 50%, 67% 50%, 67% 67%, 50% 67%, 50% 83%, 33% 83%, 33% 100%, 17% 100%, 17% 83%, 0 83%);
+  animation: selo 220ms var(--curva);
+}
+@keyframes selo { from { transform: scale(0); } }
+.cartao-opcao[aria-disabled="true"] { cursor: not-allowed; --bg: #221f31; }
+.cartao-opcao[aria-disabled="true"] > * { opacity: .55; }
+.cartao-opcao[aria-disabled="true"] .tag { opacity: 1; }
+.cartao-opcao b { font-family: var(--fonte-titulo); font-size: var(--fp1); letter-spacing: calc(var(--px-fonte) * 1); }
+.cartao-opcao small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--apagado); font-size: 12.5px; line-height: 1.35; }
+
+.grade-modos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cartao-modo { align-items: center; }
+.cartao-modo .cartao-texto { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.nome-modo { display: flex; align-items: center; gap: 10px; }
+.mascote { --t: 48px; flex: none; width: var(--t); height: var(--t); background: var(--sprite) 0 0 / calc(var(--t) * 8) var(--t) no-repeat;
+  image-rendering: pixelated; animation: retrato-parado 900ms steps(2) infinite; }
+.cartao-modo[aria-checked="true"] .mascote { animation: retrato-andar 640ms steps(4) infinite; }
+.cartao-modo[aria-disabled="true"] .mascote { filter: grayscale(1) brightness(.6); }
+
+.grade-classes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.cartao-classe { display: grid; grid-template-columns: 48px 1fr; grid-template-areas: "r n" "r p" "d d"; column-gap: 12px; row-gap: 2px; align-items: center; padding: 10px 12px; }
+.cartao-classe .retrato { grid-area: r; background-color: var(--painel-2); box-shadow: inset 0 -10px 0 #00000033; }
+.cartao-classe b { grid-area: n; align-self: end; }
+.cartao-classe .passos { grid-area: p; align-self: start; font-size: 11px; color: var(--ouro-claro); }
+.cartao-classe small { grid-area: d; margin-top: 6px; }
+
+.grade-regioes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.cartao-regiao { flex-direction: column; gap: 6px; padding: 10px 10px 12px; }
+.cartao-regiao::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--cor-regiao); }
+.miniatura { position: relative; display: block; width: 100%; aspect-ratio: 2 / 1; overflow: hidden; margin-top: 4px;
+  background: radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--cor-regiao) 35%, transparent), transparent 70%),
+    repeating-conic-gradient(#ffffff08 0 25%, transparent 0 50%) 0 0 / 8px 8px, var(--painel-2);
+  box-shadow: inset 0 0 0 3px #0000004d; }
+.miniatura img, .miniatura canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; }
+.miniatura canvas { display: none; object-fit: contain; transform: scale(1.35); transition: transform var(--medio) var(--curva); }
+.miniatura.sem-imagem img { display: none; }
+.miniatura.sem-imagem canvas { display: block; }
+.miniatura canvas.falhou { display: none; }
+.cartao-regiao:hover .miniatura canvas, .cartao-regiao[aria-checked="true"] .miniatura canvas { transform: scale(1.5); }
+
+/* ---------------------------------------------------------------- partidas abertas */
+.lobby-abertas { display: flex; flex-direction: column; min-height: 0; max-height: 100%; padding: 16px 16px 12px; overflow: hidden; align-self: start; }
+.ao-vivo { width: 8px; height: 8px; background: var(--suporte); box-shadow: 0 0 0 2px var(--sombra); animation: pisca 1.6s steps(2) infinite; }
+@keyframes pisca { 50% { opacity: .25; } }
+.lista-partidas { list-style: none; margin: 0; padding: 0 4px 0 0; display: flex; flex-direction: column; gap: 10px; overflow: auto; max-height: min(52vh, 520px); }
+.lista-partidas .partida { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px 9px 14px;
+  background: var(--painel); box-shadow: inset 4px 0 0 var(--cor-regiao), 0 0 0 2px var(--sombra); animation: tela-entra var(--medio) var(--curva) both; }
+.lista-partidas .partida > div { display: flex; flex-direction: column; min-width: 0; }
+.lista-partidas .cab { display: flex; gap: 8px; align-items: baseline; }
+.lista-partidas .partida b { font-family: var(--fonte-titulo); font-size: var(--fp1); letter-spacing: calc(var(--px-fonte) * 1); }
+.lista-partidas small { color: var(--apagado); font-size: 12px; }
+.vagas { display: flex; gap: 3px; margin-top: 4px; }
+.vagas i { width: 9px; height: 9px; background: var(--painel-2); box-shadow: 0 0 0 1px var(--borda); }
+.vagas i.cheia { background: var(--ouro); box-shadow: 0 0 0 1px var(--ouro-escuro); }
+.lista-partidas .vazio { display: flex; gap: 12px; align-items: center; padding: 16px 6px; color: var(--apagado); font-size: 14px; }
+.lista-partidas .vazio b { color: var(--texto); }
+
+/* ---------------------------------------------------------------- barra de partir */
+.lobby-partir { position: sticky; bottom: 0; z-index: 3; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center;
+  column-gap: 28px; padding: 14px 20px; }
+.lobby-partir .tempo { display: flex; flex-direction: column; gap: 8px; grid-row: 1 / 3; }
+.rotulo-campo { font-family: var(--fonte-titulo); font-size: var(--fp1); letter-spacing: calc(var(--px-fonte) * 4); text-transform: uppercase; color: var(--apagado); }
+.lobby-partir .resumo { margin: 0; font-size: 14px; }
+.lobby-partir .erro { grid-column: 2; }
+.lobby-partir .btn-partir { grid-column: 3; grid-row: 1 / 3; }
+.continuar-slot:empty { display: none; }
+.lobby-continuar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 16px; }
+
+/* ---------------------------------------------------------------- masmorra: andares e chefe por região */
+/* o chefe espera em cima da miniatura; o selo diz quantos andares até ele */
+.regiao-masmorra { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.tela-lobby:not([data-modo="MASMORRA"]) .regiao-masmorra { display: none; }
+.regiao-masmorra b { position: absolute; left: 4px; bottom: 4px; padding: 3px 6px 2px; font: 700 12px/1 var(--fonte-numero); letter-spacing: 0;
+  color: var(--tinta); background: var(--ouro-claro); box-shadow: 0 0 0 2px var(--sombra); }
+.regiao-masmorra .chefe-sprite { position: absolute; right: -6px; bottom: -8px; filter: drop-shadow(0 3px 0 #000000a0); }
+.cartao-regiao:not([aria-checked="true"]):not(:hover) .regiao-masmorra .chefe-sprite { animation-play-state: paused; }
+.lista-partidas .cab .tag { font-size: 9px; }
+
+@media (min-height: 900px) {
+  .miniatura { aspect-ratio: 3 / 2; }
+}
+
+/* região bloqueada por nível (RN31): cadeado sobre a miniatura, cartão não selecionável */
+.cartao-regiao .regiao-trava { position: absolute; top: 18px; left: 18px; z-index: 1; }
+
+/* card da partida aberta: modo e timer (pendência da v2) */
+.selos-partida { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 3px; }
+.selos-partida .tag { font-size: 9px; display: inline-flex; align-items: center; gap: 4px; color: var(--tinta); }
+.selos-partida .tag.breve { color: var(--texto); }
+.selo-modo.modo-masmorra { background: #b9a4ff; }
+.selo-modo.modo-classico { background: #9fe0b4; }
+.selo-timer .icone-ui { --t: 12px; }
+
+/* ---------------------------------------------------------------- tablet: partidas abertas embaixo */
+/* atalho para as partidas abertas: só quando elas descem para baixo das regiões (tablet e celular) */
+.lobby-atalho-abertas { display: none; }
+@media (max-width: 1100px) {
+  .lobby-atalho-abertas:not([hidden]) { display: block; align-self: stretch; width: 100%; font-size: 14px; }
+  .lobby-abertas { scroll-margin-top: calc(120px + env(safe-area-inset-top)); }   /* o cabeçalho preso não cobre o título */
+  .lobby-grade { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .lobby-abertas { max-height: none; }
+  .lista-partidas { max-height: none; }
+}
+
+/* ---------------------------------------------------------------- celular: tudo em coluna, partir preso embaixo */
+@media (max-width: 760px) {
+  .tela-lobby { gap: 12px; padding-bottom: 0; }
+  .lobby-principal { gap: 10px; }
+  .grade-modos { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .cartao-modo { padding: 8px 12px; min-height: 56px; }
+  .cartao-modo small { -webkit-line-clamp: 1; }
+  .mascote { --t: 40px; }
+  .grade-classes, .grade-regioes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .cartao-classe { grid-template-columns: 40px 1fr; padding: 8px 10px; column-gap: 8px; }
+  .cartao-classe .retrato { --t: 40px; }
+  .cartao-classe b, .cartao-opcao b { font-size: var(--fp1); }
+  .cartao-classe small { display: none; }        /* o resumo embaixo diz a classe; a descrição longa não cabe */
+  .cartao-regiao { padding: 8px 8px 10px; }
+  .cartao-regiao small { -webkit-line-clamp: 2; }     /* 1 linha cortava no meio ("Bosque denso; a região ...") */
+  .cartao-regiao .regiao-trava { top: 12px; left: 12px; font-size: 9px; }
+  .lobby-abertas { padding: 12px 10px 10px; }
+  .lista-partidas .partida { padding: 8px 8px 8px 12px; }
+  .lista-partidas .partida button { min-height: 44px; }
+  .lobby-partir { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    margin: 0 -12px; }
+  .lobby-partir .tempo { grid-row: auto; flex-direction: row; align-items: center; gap: 10px; }
+  .lobby-partir .tempo .rotulo-campo { font-size: var(--fp1); letter-spacing: calc(var(--px-fonte) * 2); max-width: 80px; line-height: 1.2; }
+  .lobby-partir .segmentado { flex-wrap: nowrap; gap: 4px; flex: 1; }
+  .lobby-partir .segmentado [role="radio"] { min-width: 0; flex: 1; min-height: 40px; padding: 4px 2px; font-size: 12px; }
+  .lobby-partir .resumo { font-size: 12.5px; line-height: 1.35; }
+  .lobby-partir .resumo br, .lobby-partir .resumo br + small { display: none; }   /* a dica longa mora no Como jogar */
+  .lobby-partir .erro { grid-column: auto; }
+  .lobby-partir .btn-partir { grid-column: auto; grid-row: auto; width: 100%; min-height: 52px; }
+  .lobby-continuar { flex-wrap: wrap; }
+  .lobby-continuar button { min-height: 44px; }
+}

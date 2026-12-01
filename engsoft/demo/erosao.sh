@@ -18,7 +18,12 @@ rodar() {   # $1 = pasta do repositório; mostra só o resultado de cada regra e
 }
 
 echo "=== ANTES ($ANTES, v3 publicada): a regra existia só no documento ==="
-git -C "$RAIZ" worktree add -q --detach "$TMP/antes" "$ANTES"
+if git -C "$RAIZ" cat-file -e "$ANTES^{commit}" 2>/dev/null; then
+  git -C "$RAIZ" worktree add -q --detach "$TMP/antes" "$ANTES"
+else   # recorte público, sem o histórico: usa a cópia do cliente/src daquele commit
+  mkdir -p "$TMP/antes/projeto/jogo/cliente"
+  cp -R "$RAIZ/engsoft/demo/antes_v3" "$TMP/antes/projeto/jogo/cliente/src"
+fi
 cp "$RAIZ/$TESTE" "$TMP/antes/$TESTE"
 rodar "$TMP/antes"
 echo

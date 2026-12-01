@@ -1,0 +1,137 @@
+/* Pacote M (v3): HUD da partida responsivo — tablet, celular em pé (360×740, 390×844) e deitado
+   (740×360). Sobrescreve o layout de jogo.css / turno.css / partida.css por tamanho de tela, com
+   "#tela-jogo" na frente para ganhar na especificidade. Botões de ação com 44 px no mínimo; áreas
+   seguras do notch por env(safe-area-inset-*) (o index.html pede viewport-fit=cover). */
+
+#tela-jogo {
+  --seg-topo: env(safe-area-inset-top, 0px); --seg-baixo: env(safe-area-inset-bottom, 0px);
+  --seg-esq: env(safe-area-inset-left, 0px); --seg-dir: env(safe-area-inset-right, 0px);
+}
+
+/* =========================================================== áreas seguras (no desktop valem 0) */
+#tela-jogo #hud-topo { top: calc(14px + var(--seg-topo)); left: calc(14px + var(--seg-esq)); right: calc(14px + var(--seg-dir)); }
+#tela-jogo #hud-mao { bottom: calc(14px + var(--seg-baixo)); }
+#tela-jogo #btn-pronto { right: calc(20px + var(--seg-dir)); bottom: calc(22px + var(--seg-baixo)); }
+@media (max-width: 1599px) { #tela-jogo #btn-pronto { bottom: calc(136px + var(--seg-baixo)); } }
+#tela-jogo #btn-sair-partida { left: calc(16px + var(--seg-esq)); bottom: calc(22px + var(--seg-baixo)); }
+#tela-jogo #hud-timer { top: calc(10px + var(--seg-topo)); }
+
+/* toque: a barra rola na horizontal; puxar a carta para CIMA é o arraste (mira.ts) */
+#hud-mao .mc-slot { touch-action: pan-x; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#tela-jogo, #hud-mao, #btn-pronto { -webkit-tap-highlight-color: transparent; }
+
+#btn-grupo { display: none; }
+
+/* =========================================================== tablet e telas médias */
+@media (max-width: 1100px) {
+  /* turno.css descia o relógio para baixo em < 900 px: aqui ele fica no topo, compacto */
+  #tela-jogo #hud-timer { top: calc(10px + var(--seg-topo)); bottom: auto; width: 200px; }
+  #tela-jogo #hud-topo { align-items: flex-start; }
+  #tela-jogo #hud-partida { max-width: calc(50vw - 116px); }    /* não passa por baixo do relógio */
+  #btn-grupo {
+    display: inline-flex; align-items: center; justify-content: center; margin-left: auto; flex: none;
+    min-height: 44px; min-width: 44px; padding: 6px 12px; font-size: 13px; pointer-events: auto;
+  }
+  /* recolhido: só o seu card; aberto: todos, numa coluna que rola */
+  #tela-jogo #hud-grupo {
+    flex-direction: column; gap: 8px; pointer-events: auto; max-height: calc(100dvh - 300px); overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; padding: 3px 6px 6px; margin: -3px -6px 0;     /* espaço para a moldura de pixel não ser cortada */
+  }
+  #tela-jogo:not(.grupo-aberto) #hud-grupo > .membro:not(.eu) { display: none; }
+  /* barra com a largura toda: o Terminar turno e o Sair ficam acima dela */
+  #tela-jogo #hud-mao.mc-barra-raiz { max-width: calc(100vw - 24px - var(--seg-esq) - var(--seg-dir)); }
+  #tela-jogo #btn-sair-partida { bottom: calc(136px + var(--seg-baixo)); min-height: 44px; }
+  #tela-jogo #hud-log { bottom: calc(196px + var(--seg-baixo)); }
+  .contexto-botao { min-height: 44px; }
+}
+
+/* =========================================================== celular (em pé e deitado) */
+@media (max-width: 760px), (max-height: 520px) {
+  #tela-jogo { --barra-alt: 78px; }
+  #tela-jogo #hud-topo { top: calc(6px + var(--seg-topo)); left: calc(6px + var(--seg-esq)); right: calc(6px + var(--seg-dir)); gap: 6px; }
+  #tela-jogo #hud-partida { max-width: calc(50vw - 76px); padding: 4px 7px; font-size: 10.5px; line-height: 1.35; }
+  #tela-jogo #hud-partida b { font-size: var(--fp1); letter-spacing: calc(var(--px-fonte) * 1); }
+  #tela-jogo #hud-partida .hud-prontos { display: none; }     /* o relógio já mostra "0/1" */
+  #btn-grupo { padding: 4px 10px; font-size: 12px; }
+  #tela-jogo #hud-grupo { position: absolute; top: 50px; right: 0; max-height: calc(100dvh - var(--barra-alt) - 190px); }
+  #tela-jogo .membro { width: 140px; min-width: 0; padding: 4px 8px; font-size: 10.5px; line-height: 1.3; }
+  #tela-jogo .membro b { font-size: 12px; }
+  #tela-jogo .membro .classe { display: none; }
+  #tela-jogo .membro .barra { height: 6px; margin: 3px 0 2px; }
+
+  /* relógio compacto no meio do topo */
+  #tela-jogo #hud-timer { top: calc(6px + var(--seg-topo)); width: 128px; padding: 3px 8px 5px; border-width: 2px; border-radius: 8px; }
+  #hud-timer .timer-rotulo { font-size: 8px; letter-spacing: 1px; }
+  #hud-timer .timer-linha { gap: 6px; margin-top: 0; }
+  #hud-timer .timer-num { font-size: 19px; }
+  #hud-timer.livre .timer-num, #hud-timer.inimigos .timer-num { font-size: 16px; }
+  #hud-timer .timer-barra { height: 8px; }
+  #tela-jogo #hud-chefe { top: calc(54px + var(--seg-topo)); width: min(300px, 58vw); }
+  #tela-jogo #toasts, #tela-jogo.modo-pvpve #toasts { top: calc(62px + var(--seg-topo)); width: calc(100vw - 24px); gap: 6px; }
+  #tela-jogo:has(#hud-chefe:not(.oculta)) #toasts { top: calc(104px + var(--seg-topo)); }
+  #tela-jogo .toast { max-width: 100%; padding: 7px 12px; font-size: 13px; text-align: center; }
+
+  /* barra de itens: a largura toda, colada embaixo, rolando na horizontal */
+  #tela-jogo #hud-mao.mc-barra-raiz {
+    left: 0; right: 0; bottom: 0; transform: none; max-width: none; gap: 6px;
+    padding: 6px calc(8px + var(--seg-dir)) calc(6px + var(--seg-baixo)) calc(8px + var(--seg-esq));
+    scroll-snap-type: x proximity; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  #tela-jogo #hud-mao.mc-barra-raiz::-webkit-scrollbar { display: none; }
+  #tela-jogo #hud-mao .mc-slot { flex: 0 0 60px; width: 60px; min-width: 60px; height: 66px; padding-top: 14px; scroll-snap-align: start; }
+  #tela-jogo #hud-mao .mc-slot:hover, #tela-jogo #hud-mao .mc-slot.selecionada { transform: none; }
+  #tela-jogo #hud-mao .mc-slot-icone { transform: scale(.8); margin: -4px 0; }
+  #tela-jogo #hud-mao .mc-slot-nome { max-width: 54px; margin-top: 2px; font-size: 9.5px; }
+  #tela-jogo #hud-mao :is(.mc-slot-valor, .mc-slot-mun, .mc-slot-qtd) { top: 2px; font-size: 11px; }
+  /* da altura das cartas (a barra não cresce e o Terminar turno não encosta nela) */
+  #tela-jogo #hud-mao button.mc-barra-mochila { right: 0; height: 66px; min-height: 0; min-width: 64px; padding: 4px 8px; font-size: 12px; gap: 2px; }
+  #tela-jogo #hud-mao .mc-barra-mochila kbd { display: none; }
+
+  /* Terminar turno e Sair logo acima da barra; o registro acima deles, só as últimas linhas */
+  #tela-jogo #btn-pronto {
+    right: calc(8px + var(--seg-dir)); bottom: calc(var(--barra-alt) + 10px + var(--seg-baixo));
+    min-height: 48px; padding: 10px 16px; font-size: 15px;
+  }
+  #tela-jogo #btn-sair-partida { left: calc(8px + var(--seg-esq)); bottom: calc(var(--barra-alt) + 12px + var(--seg-baixo)); padding: 8px 12px; }
+  #tela-jogo #hud-log { left: calc(8px + var(--seg-esq)); bottom: calc(var(--barra-alt) + 66px + var(--seg-baixo)); width: min(250px, 62vw); font-size: 11px; }
+  #hud-log > div:nth-last-child(n+4) { display: none; }
+  .contexto-botao { padding: 8px 12px; font-size: 14px; }
+  .anuncio-andar { padding: 20px 40px; }
+  .anuncio-andar b { font-size: var(--fp3); }
+
+  /* mira: painel compacto */
+  #tela-jogo .mira-painel { gap: 8px; padding: 6px 6px 6px 10px; }
+  #tela-jogo .mira-nome { font-size: var(--fp1); }
+  #tela-jogo .mira-resumo { font-size: 12px; }
+
+  /* Mapa do Chefe: maré e rivais menores */
+  #tela-jogo #hud-mare { top: calc(52px + var(--seg-topo)); width: 176px; padding: 3px 8px 5px; }
+  #tela-jogo #hud-rivais { right: calc(6px + var(--seg-dir)); width: 132px; }
+  #tela-jogo.modo-pvpve #hud-chefe { top: calc(110px + var(--seg-topo)); }
+
+  /* modais em tela cheia */
+  #fim-partida .fim-cartao {
+    width: 100vw; height: 100dvh; max-height: 100dvh; border-width: 0; border-radius: 0;
+    padding: calc(4px + var(--seg-topo)) calc(14px + var(--seg-dir)) calc(14px + var(--seg-baixo)) calc(14px + var(--seg-esq));
+  }
+  #fim-partida .fim-estandarte { margin-left: -14px; margin-right: -14px; }
+  #fim-partida .fim-acoes button { min-height: 48px; width: 100%; }
+  #tela-jogo > .aviso-conexao:not(#canvas) { left: 8px; right: 8px; max-width: none; transform: translateY(-50%); flex-wrap: wrap; }
+  .aviso-conexao button { min-height: 44px; }
+  .ping-opcao { width: 76px; min-height: 56px; }
+}
+
+/* celular deitado: pouca altura — barra e Terminar turno na mesma linha, sem o registro */
+@media (max-height: 520px) {
+  #tela-jogo { --barra-alt: 64px; }
+  #tela-jogo #hud-mao.mc-barra-raiz { right: calc(150px + var(--seg-dir)); padding-right: 8px; }
+  #tela-jogo #hud-mao .mc-slot { height: 52px; padding-top: 12px; }
+  #tela-jogo #hud-mao .mc-slot-nome { display: none; }
+  #tela-jogo #hud-mao button.mc-barra-mochila { height: 52px; }
+  #tela-jogo #btn-pronto { bottom: calc(8px + var(--seg-baixo)); width: 136px; padding: 8px 10px; }
+  #tela-jogo #btn-sair-partida { bottom: calc(var(--barra-alt) + 8px + var(--seg-baixo)); }
+  #tela-jogo #hud-grupo { top: 50px; max-height: calc(100dvh - var(--barra-alt) - 120px); }
+  #tela-jogo #hud-log { display: none; }
+  #tela-jogo #hud-mare { top: calc(6px + var(--seg-topo)); left: auto; right: calc(150px + var(--seg-dir)); transform: none; width: 150px; }
+  #tela-jogo #hud-rivais { top: 120px; }
+}

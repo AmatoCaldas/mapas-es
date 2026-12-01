@@ -1,0 +1,215 @@
+/* Pacote A (Fase 0): timer do turno, selos de conexão/ausente e tela de fim de partida.
+   Visual de "mesa de jogo em pixel": bordas grossas, sombras duras deslocadas e animações em
+   degraus (steps) que lembram quadros de sprite. Só tokens de :root (ARQUITETURA_V2.md). */
+
+/* =========================================================== timer do turno */
+#hud-timer {
+  --cor-tempo: var(--suporte);
+  position: absolute; top: 10px; left: 50%; transform: translateX(-50%); z-index: 5;
+  width: 250px; padding: 6px 12px 9px; pointer-events: none; text-align: center;
+  background: #2a2740f0; border: 3px solid var(--borda); border-radius: 10px;
+  box-shadow: 0 5px 0 #0008, inset 0 -3px 0 #0003;
+}
+#hud-timer .timer-rotulo {
+  font-size: 10px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: var(--apagado);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#hud-timer .timer-linha { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+#hud-timer .timer-num {
+  min-width: 2.4ch; font: 900 28px/1 Consolas, "Courier New", monospace; color: var(--texto);
+  font-variant-numeric: tabular-nums; text-shadow: 2px 2px 0 var(--contorno);
+}
+#hud-timer .timer-barra {
+  position: relative; flex: 1; height: 12px; overflow: hidden;
+  background: #16142a; border: 2px solid #0008; border-radius: 3px;
+}
+#hud-timer .timer-barra > span {
+  position: absolute; inset: 0; transform-origin: left center; will-change: transform;
+  background: repeating-linear-gradient(90deg, var(--cor-tempo) 0 6px, color-mix(in srgb, var(--cor-tempo) 78%, #000) 6px 8px);
+  box-shadow: inset 0 3px 0 #ffffff40;
+}
+#hud-timer.meio { --cor-tempo: var(--ouro); }
+#hud-timer.alerta { --cor-tempo: var(--perigo); border-color: var(--perigo); animation: timer-pulsa 1s steps(2, jump-none) infinite; }
+#hud-timer.alerta .timer-num { color: var(--perigo); animation: timer-bate 1s ease-out infinite; }
+#hud-timer.urgente { animation: timer-pulsa .5s steps(2, jump-none) infinite, timer-treme .25s steps(2) infinite; }
+#hud-timer.esgotado .timer-rotulo { color: var(--perigo); }
+#hud-timer.livre .timer-barra { display: none; }
+#hud-timer.livre .timer-num { width: 100%; font-size: 22px; color: var(--apagado); }
+#hud-timer.inimigos { --cor-tempo: var(--ataque); border-color: var(--ataque); }
+#hud-timer.inimigos .timer-num { color: var(--ataque); font-size: 22px; }
+#hud-timer.inimigos .timer-barra > span {   /* sem prazo: faixa correndo enquanto os inimigos agem */
+  inset: 0 -16px 0 -16px; transform: none;
+  background: repeating-linear-gradient(-45deg, var(--ataque) 0 6px, #16142a 6px 12px);
+  animation: timer-corre .6s steps(4) infinite;
+}
+#hud-timer.pronto-eu .timer-rotulo { color: var(--suporte); }
+
+@keyframes timer-pulsa {
+  0% { box-shadow: 0 5px 0 #0008, 0 0 0 0 transparent; }
+  100% { box-shadow: 0 5px 0 #0008, 0 0 0 4px color-mix(in srgb, var(--perigo) 45%, transparent); }
+}
+@keyframes timer-bate { 0% { transform: scale(1.25); } 40%, 100% { transform: scale(1); } }
+@keyframes timer-treme { 0% { margin-left: -1px; } 100% { margin-left: 1px; } }
+@keyframes timer-corre { to { transform: translateX(-17px); } }
+
+@media (max-width: 900px) { #hud-timer { top: auto; bottom: 150px; width: 210px; } }
+
+/* =========================================================== selos nos cards do grupo */
+.membro { position: relative; transition: opacity .2s, filter .2s; }
+.membro .conexao {
+  display: inline-block; width: 8px; height: 8px; margin-right: 5px; vertical-align: 1px;
+  border: 2px solid #0009; background: var(--suporte); box-shadow: 0 0 6px var(--suporte);
+}
+.membro .conexao.off { background: #16142a; border-color: var(--apagado); box-shadow: none; }
+.membro.offline, .membro.ausente { opacity: .62; filter: saturate(.5); }
+.membro .selo-ausente {
+  position: absolute; top: -9px; right: -6px; padding: 1px 6px 2px; transform: rotate(4deg);
+  font: 800 10px/1.3 Consolas, "Courier New", monospace; letter-spacing: 1px; text-transform: uppercase;
+  color: #2a1440; background: var(--ouro); border: 2px solid var(--contorno); border-radius: 4px;
+  box-shadow: 2px 2px 0 #0008; animation: selo-cochila 2.4s steps(3) infinite;
+}
+.membro .selo-offline { color: var(--perigo); font-weight: 800; }
+@keyframes selo-cochila { 0%, 60% { transform: rotate(4deg); } 80% { transform: rotate(-3deg) translateY(-1px); } }
+
+/* =========================================================== fim de partida */
+#fim-partida {
+  --cor-fim: var(--ouro);
+  position: absolute; inset: 0; z-index: 40; display: grid; place-items: center; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 35%, #1d1b2cb0, #07060ef2 70%);
+  animation: fim-escurece .5s steps(5) both;
+}
+#fim-partida.derrota { --cor-fim: var(--ataque); background: radial-gradient(ellipse at 50% 35%, #2b0f1ab8, #07060ef5 70%); }
+#fim-partida.abandonada { --cor-fim: var(--apagado); }
+
+/* raios girando atrás do estandarte (só na vitória) */
+#fim-partida .fim-raios {
+  position: absolute; left: 50%; top: 22%; width: 1200px; height: 1200px; margin: -600px 0 0 -600px;
+  background: repeating-conic-gradient(from 0deg, #f5a13a22 0 9deg, transparent 9deg 22.5deg);
+  mask: radial-gradient(circle, #000 0 18%, transparent 52%);
+  animation: fim-gira 24s steps(96) infinite; pointer-events: none;
+}
+#fim-partida:not(.vitoria) .fim-raios { display: none; }
+
+/* partículas quadradas (confete dourado ou cinza caindo) */
+#fim-partida .fim-particula {
+  position: absolute; top: -20px; width: var(--t, 6px); height: var(--t, 6px); background: var(--c, var(--ouro));
+  box-shadow: 1px 1px 0 #0008; animation: fim-cai var(--d, 4s) linear var(--atraso, 0s) infinite; pointer-events: none;
+}
+@keyframes fim-cai {
+  0% { transform: translate(0, 0) rotate(0); opacity: 0; }
+  8% { opacity: 1; }
+  100% { transform: translate(var(--vento, 40px), 110vh) rotate(var(--giro, 540deg)); opacity: .9; }
+}
+
+#fim-partida .fim-cartao {
+  position: relative; width: min(680px, 94vw); max-height: 92vh; overflow: hidden auto; padding: 0 26px 22px;
+  background: var(--painel); border: 4px solid var(--contorno); border-radius: 14px;
+  box-shadow: 0 0 0 3px var(--borda), 0 14px 0 #000a; scrollbar-width: thin; scrollbar-color: var(--borda) transparent;
+  animation: fim-sobe .55s cubic-bezier(.2, 1.5, .4, 1) .15s both;
+}
+
+/* estandarte com pontas recortadas */
+#fim-partida .fim-estandarte {
+  position: relative; margin: 18px -26px 6px; padding: 12px 34px 14px; text-align: center;
+  background: var(--cor-fim); color: #2a1440; border: 4px solid var(--contorno);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 50%, 100% 100%, 0 100%, 22px 50%);
+  box-shadow: inset 0 -6px 0 #0003, inset 0 4px 0 #ffffff55;
+}
+#fim-partida .fim-estandarte h2 {
+  margin: 0; font: 900 clamp(34px, 6vw, 54px)/1 "Segoe UI Black", "Arial Black", system-ui, sans-serif;
+  letter-spacing: .14em; text-transform: uppercase; text-shadow: 3px 3px 0 #ffffff55;
+  animation: fim-carimbo .45s steps(4) .45s both;
+}
+#fim-partida.derrota .fim-estandarte { color: #fff; }
+#fim-partida.derrota .fim-estandarte h2 { text-shadow: 3px 3px 0 #0006; }
+#fim-partida.derrota .fim-estandarte::after {   /* rachadura no estandarte da derrota */
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background: linear-gradient(115deg, transparent 47%, #1d1b2c 47.5% 48.5%, transparent 49%),
+              linear-gradient(65deg, transparent 58%, #1d1b2c 58.5% 59.3%, transparent 60%);
+}
+#fim-partida .fim-sub { margin: 8px 0 12px; text-align: center; color: var(--apagado); font-size: 14px; }
+
+/* números grandes do grupo */
+#fim-partida .fim-numeros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+#fim-partida .fim-numero {
+  padding: 8px 6px 7px; text-align: center; background: #1f1c33; border: 2px solid var(--borda); border-radius: 8px;
+  box-shadow: 0 3px 0 #0007; animation: fim-surge .3s steps(3) both; animation-delay: calc(.6s + var(--i) * .08s);
+}
+#fim-partida .fim-numero b {
+  display: block; font: 900 26px/1.1 Consolas, "Courier New", monospace; font-variant-numeric: tabular-nums;
+  color: var(--texto); text-shadow: 2px 2px 0 var(--contorno);
+}
+#fim-partida .fim-numero small { font-size: 10px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: var(--apagado); }
+#fim-partida .fim-numero.dano b { color: var(--ataque); }
+#fim-partida .fim-numero.cura b { color: var(--suporte); }
+#fim-partida .fim-numero.abates b { color: var(--ouro); }
+
+/* destaque do MVP */
+#fim-partida .fim-mvp {
+  display: flex; align-items: center; gap: 14px; margin-bottom: 14px; padding: 10px 14px;
+  background: linear-gradient(90deg, #f5a13a2e, transparent 75%); border: 2px solid var(--ouro); border-radius: 10px;
+  animation: fim-surge .35s steps(3) .95s both;
+}
+#fim-partida .fim-coroa {
+  flex: none; width: 46px; height: 46px; display: grid; place-items: center; font-size: 26px;
+  background: var(--ouro); color: #2a1440; border: 3px solid var(--contorno); border-radius: 8px;
+  box-shadow: 3px 3px 0 #000a; animation: fim-coroa 1.6s steps(2) 1.3s infinite;
+}
+#fim-partida .fim-mvp small { display: block; font-size: 10px; font-weight: 800; letter-spacing: 2px; color: var(--ouro); }
+#fim-partida .fim-mvp b { font-size: 19px; }
+#fim-partida .fim-mvp span { display: block; color: var(--apagado); font-size: 13px; }
+
+/* tabela por jogador */
+#fim-partida table { width: 100%; border-collapse: separate; border-spacing: 0 5px; font-size: 13px; }
+#fim-partida th {
+  padding: 0 8px; text-align: right; font-size: 10px; font-weight: 800; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--apagado);
+}
+#fim-partida th:first-child, #fim-partida td:first-child { text-align: left; }
+#fim-partida td {
+  padding: 6px 8px; text-align: right; background: #1f1c33; font-variant-numeric: tabular-nums;
+  border-top: 2px solid var(--borda); border-bottom: 2px solid var(--borda);
+}
+#fim-partida td:first-child { border-left: 2px solid var(--borda); border-radius: 8px 0 0 8px; }
+#fim-partida td:last-child { border-right: 2px solid var(--borda); border-radius: 0 8px 8px 0; }
+#fim-partida tbody tr { animation: fim-entra .3s steps(3) both; animation-delay: calc(1.05s + var(--i) * .1s); }
+#fim-partida tr.eu td { background: #2f2a52; border-color: var(--ouro); }
+#fim-partida td .nome { font-weight: 800; }
+#fim-partida td .coroa-mini { color: var(--ouro); margin-left: 4px; }
+#fim-partida td .parte {   /* barrinha: quanto do dano do grupo foi desse jogador */
+  display: block; height: 4px; margin-top: 4px; background: #16142a; border-radius: 2px; overflow: hidden;
+}
+#fim-partida td .parte i { display: block; height: 100%; background: var(--ataque); width: var(--p, 0%); }
+#fim-partida .resultado {
+  display: inline-block; padding: 1px 7px; border-radius: 4px; border: 2px solid #0007;
+  font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+}
+#fim-partida .resultado.EXTRAIU { background: var(--suporte); color: #0d2a16; }
+#fim-partida .resultado.MORREU { background: var(--ataque); color: #fff; }
+#fim-partida .resultado.EM_JOGO { background: var(--borda); color: var(--texto); }
+
+#fim-partida .fim-acoes { display: flex; justify-content: center; margin-top: 16px; }
+#fim-partida .fim-acoes button {
+  padding: 12px 26px; font-size: 16px; letter-spacing: .5px; box-shadow: 0 5px 0 var(--contorno);
+  animation: fim-surge .3s steps(3) 1.4s both;
+}
+#fim-partida .fim-acoes button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--contorno); }
+#fim-partida .fim-acoes button:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
+#fim-partida .fim-dica { margin-top: 8px; text-align: center; font-size: 11px; color: var(--apagado); }
+
+@keyframes fim-escurece { from { opacity: 0; } }
+@keyframes fim-sobe { from { transform: translateY(60px) scale(.9); opacity: 0; } }
+@keyframes fim-carimbo { 0% { transform: scale(2.2); opacity: 0; } 60% { transform: scale(.94); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes fim-surge { from { transform: translateY(8px); opacity: 0; } }
+@keyframes fim-entra { from { transform: translateX(-14px); opacity: 0; } }
+@keyframes fim-coroa { 50% { transform: translateY(-3px) rotate(-6deg); } }
+@keyframes fim-gira { to { transform: rotate(360deg); } }
+
+@media (max-width: 560px) {
+  #fim-partida .fim-numeros { grid-template-columns: repeat(2, 1fr); }
+  #fim-partida .col-opcional { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #fim-partida *, #fim-partida, #hud-timer, #hud-timer * { animation-duration: .01s !important; animation-iteration-count: 1 !important; }
+  #fim-partida .fim-particula, #fim-partida .fim-raios { display: none; }
+}

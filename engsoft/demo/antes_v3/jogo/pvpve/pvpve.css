@@ -1,0 +1,124 @@
+/* Pacote Y (onda 3): HUD do Mapa do Chefe (PvPvE) — maré, rivais à vista, fim individual e o modo
+   de assistir o grupo. Só tokens de :root (ARQUITETURA_V2.md); a cor de cada grupo chega em --cor-grupo. */
+
+/* =========================================================== encaixe com o resto do HUD */
+#tela-jogo.modo-pvpve #hud-chefe { top: 158px; }
+#tela-jogo.modo-pvpve #toasts { top: 160px; }
+#tela-jogo.modo-pvpve:has(#hud-chefe:not(.oculta)) #toasts { top: 232px; }
+.membro.com-grupo { --cor-borda: var(--cor-grupo) !important; }
+.membro.com-grupo.eu { box-shadow: var(--moldura), 0 0 0 6px color-mix(in srgb, var(--cor-grupo) 35%, transparent); }
+.selo-grupo { font-weight: 800; color: var(--cor-grupo); text-shadow: 1px 1px 0 var(--sombra); }
+.selo-rivais { color: var(--ataque); font-weight: 700; }
+.selo-morreu { color: var(--ataque); }
+
+/* =========================================================== maré */
+#hud-mare {
+  --cor-mare: var(--defesa);
+  position: absolute; top: 76px; left: 50%; transform: translateX(-50%); z-index: 5; width: 250px; padding: 5px 12px 7px;
+  pointer-events: none; text-align: center; background: #1d2238f0; border: 3px solid color-mix(in srgb, var(--cor-mare) 70%, var(--borda));
+  border-radius: 10px; box-shadow: 0 5px 0 #0008, inset 0 -3px 0 #0003;
+}
+#hud-mare.oculta { display: none; }
+.mare-topo { display: flex; align-items: baseline; justify-content: center; gap: 7px; }
+.mare-onda { width: 16px; height: 9px; align-self: center; background:
+  radial-gradient(circle at 4px 9px, transparent 3px, var(--cor-mare) 3px 5px, transparent 5px) 0 0 / 8px 9px repeat-x;
+  animation: mare-onda 1.4s linear infinite; }
+@keyframes mare-onda { to { background-position: 8px 0; } }
+.mare-rotulo { font-size: 10px; font-weight: 800; letter-spacing: 2.5px; text-transform: uppercase; color: var(--apagado); }
+.mare-num { font: 900 22px/1 var(--fonte-numero); color: var(--texto); text-shadow: 2px 2px 0 var(--contorno); font-variant-numeric: tabular-nums; }
+.mare-txt { font-size: 11px; color: var(--apagado); font-weight: 700; }
+.mare-barra { display: flex; gap: 2px; height: 9px; margin-top: 4px; }
+.mare-barra i { flex: 1; background: #12101f; box-shadow: inset 0 0 0 1px #0008; }
+.mare-barra i.cheio { background: var(--cor-mare); box-shadow: inset 0 2px 0 #ffffff40; }
+.mare-barra i.final { background: #2a1420; }
+.mare-barra i.final.cheio { background: var(--perigo); }
+.mare-barra.continua { background: #12101f; }
+.mare-barra.continua span { display: block; height: 100%; background: var(--cor-mare); transition: width 400ms var(--curva); }
+.mare-saida { margin-top: 4px; font-size: 11.5px; color: #cfe9f5; white-space: nowrap; }
+.mare-saida b { color: var(--congelado); }
+.mare-saida span { color: var(--apagado); }
+.mare-seta { display: inline-block; min-width: 1.2em; color: var(--congelado) !important; font-weight: 900; }
+#hud-mare.subindo { --cor-mare: var(--ouro); }
+#hud-mare.alerta, #hud-mare.fim { --cor-mare: var(--perigo); background: #3a1424f2; animation: mare-pulsa 1s steps(2, jump-none) infinite; }
+#hud-mare.alerta .mare-num { color: var(--perigo); font-size: 26px; }
+#hud-mare.treme { animation: mare-pulsa 1s steps(2, jump-none) infinite, mare-treme .12s steps(2) 5; }
+@keyframes mare-pulsa { 50% { border-color: #ffd0d0; box-shadow: 0 5px 0 #0008, 0 0 18px 2px var(--perigo); } }
+@keyframes mare-treme { 0% { margin-left: -3px; } 100% { margin-left: 3px; } }
+
+/* vinheta vermelha que aperta conforme a maré fecha */
+.mare-vinheta { position: absolute; inset: 0; z-index: 1 !important; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, transparent calc(70% - var(--forca, .2) * 22%), color-mix(in srgb, var(--perigo) 45%, transparent) 100%);
+  animation: vinheta 1.6s ease-in-out infinite; }
+.mare-vinheta.oculta { display: none; }
+@keyframes vinheta { 50% { opacity: .55; } }
+
+.mare-anuncio {
+  position: absolute; left: 50%; top: 36%; z-index: 7; transform: translate(-50%, -50%); pointer-events: none; text-align: center;
+  display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 26px 80px;
+  background: radial-gradient(ellipse at 50% 50%, #1a0710e0 0 45%, transparent 72%); animation: andar-entra 2.8s var(--curva) both;
+}
+.mare-anuncio b { font-family: var(--fonte-titulo); font-size: var(--fp3); line-height: 1.05; letter-spacing: calc(var(--px-fonte) * 1); text-transform: uppercase;
+  color: #ffd6d6; text-shadow: 0 4px 0 #8a1f33, 0 8px 0 var(--sombra); }
+.mare-anuncio small { font-size: 15px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--ouro-claro); }
+
+/* =========================================================== rivais à vista (lateral discreto) */
+#hud-rivais { position: absolute; right: 14px; top: 34%; z-index: 4; width: 168px; display: flex; flex-direction: column; gap: 6px; }
+#hud-rivais.oculta { display: none; }
+#hud-rivais h3 { margin: 0; font-size: var(--fp1); font-weight: 800; letter-spacing: calc(var(--px-fonte) * 2); text-transform: uppercase; color: var(--ataque);
+  text-shadow: 1px 1px 0 var(--sombra); }
+#hud-rivais ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rival { --bg: #1d1a2ce6; --fg: var(--texto); --aresta: #0000; --brilho: #0000;
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 8px; text-align: left; font-size: 12px;
+  box-shadow: inset 3px 0 0 var(--cor-grupo), 0 0 0 2px var(--sombra); opacity: .82; }
+.rival:hover, .rival:focus-visible { opacity: 1; transform: translateX(-3px); }
+.rival.novo { animation: rival-entra 380ms var(--curva) both; }
+.rival.perto { opacity: 1; box-shadow: inset 3px 0 0 var(--cor-grupo), 0 0 0 2px var(--ataque); }
+.rival-grupo { flex: none; display: grid; place-items: center; width: 18px; height: 18px; font: 900 11px var(--fonte-numero);
+  color: var(--sombra); background: var(--cor-grupo); }
+.rival-nome { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.rival-nome b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12.5px; }
+.rival-nome small { color: var(--apagado); font-size: 10.5px; font-weight: 400; }
+.rival-vida { height: 3px; margin-top: 2px; background: #0e0c16; }
+.rival-vida span { display: block; height: 100%; background: var(--ataque); }
+@keyframes rival-entra { from { transform: translateX(30px); opacity: 0; } }
+
+/* =========================================================== fim individual */
+#fim-individual { position: absolute; inset: 0; z-index: 9; display: grid; place-items: center;
+  background: radial-gradient(ellipse at 50% 45%, #17141f99, #0b0911e6 70%); animation: tela-entra 300ms var(--curva) both; }
+.fi-cartao { --cor-borda: var(--cor-grupo, var(--ouro)); position: relative; width: min(440px, 92vw); padding: 26px 30px 20px; text-align: center;
+  background: var(--painel); box-shadow: var(--moldura), 0 18px 0 #0007; animation: fim-entra 360ms var(--curva) both; }
+.fi-icone { font-size: 46px; line-height: 1; margin: -4px 0 4px; }
+#fim-individual.extraiu .fi-icone { color: var(--congelado); text-shadow: 0 0 18px var(--congelado); animation: fi-brilho 1.8s ease-in-out infinite; }
+#fim-individual.caiu .fi-icone { color: var(--ataque); }
+@keyframes fi-brilho { 50% { text-shadow: 0 0 4px var(--congelado); transform: translateY(-3px); } }
+.fi-cartao h2 { margin: 0 0 6px; font-family: var(--fonte-titulo); font-size: var(--fp3); letter-spacing: calc(var(--px-fonte) * 2); text-transform: uppercase;
+  color: var(--ouro-claro); text-shadow: 0 4px 0 var(--ouro-escuro), 0 7px 0 var(--sombra); }
+#fim-individual.caiu h2 { color: #ffd6dd; text-shadow: 0 4px 0 #8a1f33, 0 7px 0 var(--sombra); }
+.fi-sub { margin: 0 0 14px; color: var(--apagado); font-size: 14px; }
+.fi-numeros { display: flex; justify-content: center; gap: 10px; margin-bottom: 12px; }
+.fi-numeros:empty { display: none; }
+.fi-numeros div { display: flex; flex-direction: column; min-width: 74px; padding: 6px 8px; background: var(--painel-2); box-shadow: 0 0 0 2px var(--sombra); }
+.fi-numeros b { font: 900 22px var(--fonte-numero); color: var(--texto); }
+.fi-numeros small { font-size: 10.5px; color: var(--apagado); text-transform: uppercase; letter-spacing: .08em; }
+.fi-grupo { margin: 0 0 16px; font-size: 13px; color: var(--texto); }
+.fi-acoes { display: flex; justify-content: center; gap: 14px; }
+.fi-dica { margin-top: 12px; font-size: 11px; color: var(--apagado); }
+
+/* =========================================================== assistindo o grupo */
+#tela-jogo.espectador #hud-mao, #tela-jogo.espectador #btn-pronto, #tela-jogo.espectador .contexto { display: none; }
+#faixa-espectador { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; gap: 10px;
+  padding: 8px 14px; font-size: 14px; background: #1d1a2cf0; box-shadow: var(--moldura); --cor-borda: var(--congelado);
+  animation: toast-entra 220ms var(--curva) both; }
+.fe-olho { color: var(--congelado); animation: pisca-olho 2s steps(2) infinite; }
+@keyframes pisca-olho { 50% { opacity: .35; } }
+.fe-nome { min-width: 80px; text-align: center; font-family: var(--fonte-titulo); font-size: var(--fp1); letter-spacing: calc(var(--px-fonte) * 1); }
+
+/* =========================================================== fim da partida: grupo de cada um */
+.fim-grupo { display: inline-block; width: 9px; height: 9px; margin-right: 6px; vertical-align: 1px; background: var(--cor-grupo);
+  box-shadow: 0 0 0 2px var(--sombra); }
+
+/* menos movimento */
+body.sem-movimento #hud-mare, body.sem-movimento .mare-vinheta, body.sem-movimento .mare-onda, body.sem-movimento .rival { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  #hud-mare, .mare-vinheta, .mare-onda, .rival, .fi-icone, .fe-olho, .mare-anuncio { animation: none !important; }
+}

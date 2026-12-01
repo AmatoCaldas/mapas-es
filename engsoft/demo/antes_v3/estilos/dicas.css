@@ -1,0 +1,167 @@
+/* Pacote T (onda 3): balões de dica da partida (jogo/dicas.ts) e as ilustrações novas do Como jogar.
+   Só tokens de :root (ARQUITETURA_V2.md §1). Moldura pixel com box-shadow, sombras duras, sem cantos redondos. */
+
+/* =========================================================== balão de dica */
+.dica-balao {
+  --cor-dica: var(--defesa);
+  position: absolute; left: 0; top: 0; z-index: 15; width: min(300px, calc(100vw - 20px));
+  pointer-events: auto; will-change: transform;
+}
+.dica-balao.tom-perigo { --cor-dica: var(--perigo); }
+.dica-balao.tom-ouro { --cor-dica: var(--ouro); }
+/* jogo.css põe todo filho de #tela-jogo em z-index 2 com "#tela-jogo > :not(#canvas)": mesma especificidade + classe para valer */
+#tela-jogo > .dica-balao:not(#canvas) { z-index: 15; }
+#tela-jogo > .dica-balao[data-dica="mochila_cheia"]:not(#canvas) { z-index: 45; }      /* por cima do painel de organizar */
+.dica-balao.escondida { visibility: hidden; }
+
+.dica-corpo {
+  position: relative; padding: 10px 12px 9px; font-size: 13.5px; line-height: 1.42; color: var(--texto);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--cor-dica) 14%, var(--painel)), var(--painel-2));
+  box-shadow:
+    inset 0 3px 0 #ffffff12, inset 0 -3px 0 #00000040,
+    0 -3px 0 0 var(--cor-dica), 0 3px 0 0 var(--cor-dica), -3px 0 0 0 var(--cor-dica), 3px 0 0 0 var(--cor-dica),
+    0 -6px 0 0 var(--sombra), 0 6px 0 0 var(--sombra), -6px 0 0 0 var(--sombra), 6px 0 0 0 var(--sombra),
+    -3px -3px 0 0 var(--sombra), 3px -3px 0 0 var(--sombra), -3px 3px 0 0 var(--sombra), 3px 3px 0 0 var(--sombra),
+    0 12px 0 0 #00000059;
+  transform-origin: var(--cauda-x, 50%) 100%;
+}
+.dica-balao.cauda-cima .dica-corpo { transform-origin: var(--cauda-x, 50%) 0; }
+.dica-balao.entrando .dica-corpo { animation: dica-entra 260ms var(--curva) both; }
+.dica-balao.saindo .dica-corpo { animation: dica-sai 180ms ease-in both; }
+.dica-balao.tom-perigo:not(.saindo) .dica-corpo { animation: dica-entra 260ms var(--curva) both, dica-alerta 1.2s steps(2, jump-none) 260ms infinite; }
+
+.dica-cabeca { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.dica-selo {
+  flex: none; display: grid; place-items: center; width: 20px; height: 20px; font: 900 13px/1 var(--fonte-texto);
+  color: var(--tinta); background: var(--cor-dica); box-shadow: 0 0 0 2px var(--sombra);
+}
+.dica-balao.tom-info .dica-selo { color: var(--texto); }
+.dica-titulo { font-family: var(--fonte-titulo); font-size: var(--fp1); letter-spacing: calc(var(--px-fonte) * 1); color: var(--ouro-claro); text-shadow: 2px 2px 0 var(--sombra); }
+.dica-balao.tom-perigo .dica-titulo { color: #ffb3bf; text-transform: uppercase; letter-spacing: calc(var(--px-fonte) * 1); }
+.dica-texto { margin: 0; color: #e4dff2; }
+.dica-texto b { color: var(--texto); }
+.dica-texto kbd { font-size: 11px; padding: 0 5px; min-width: 0; }
+.dica-texto .d-azul { color: #8cc4f2; } .dica-texto .d-laranja { color: #ffb070; }
+.d-risco { display: inline-grid; place-items: center; width: 15px; height: 15px; font-size: 11px; font-weight: 900; color: var(--tinta);
+  background: var(--ouro); box-shadow: 0 0 0 2px var(--sombra); vertical-align: 1px; }
+
+.dica-botoes { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.dica-botoes button { padding: 5px 12px; font-size: 12.5px; }
+.dica-ok { --bg: var(--cor-dica); }
+.dica-balao.tom-info .dica-ok { --fg: var(--texto); --aresta: #2a5f91; }
+.dica-botoes .dica-desligar {
+  --bg: transparent; --fg: var(--apagado); --aresta: transparent; --brilho: transparent;
+  padding: 4px 2px; font-size: 11.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; box-shadow: none;
+}
+.dica-botoes .dica-desligar:hover:not(:disabled) { --fg: var(--texto); transform: none; }
+.dica-botoes button:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+
+/* cauda em degraus (pixel) apontando para o alvo; .cauda-cima quando o balão fica embaixo do alvo */
+.dica-cauda {
+  position: absolute; left: var(--cauda-x, 50%); bottom: -14px; width: 18px; height: 12px; margin-left: -9px;
+  background: var(--cor-dica); filter: drop-shadow(0 3px 0 var(--sombra));
+  clip-path: polygon(0 0, 100% 0, 100% 33%, 83% 33%, 83% 66%, 66% 66%, 66% 100%, 33% 100%, 33% 66%, 17% 66%, 17% 33%, 0 33%);
+}
+.dica-balao.cauda-cima .dica-cauda { bottom: auto; top: -14px; transform: scaleY(-1); filter: drop-shadow(0 -3px 0 var(--sombra)); }
+.dica-balao.sem-cauda .dica-cauda { display: none; }
+
+@keyframes dica-entra { from { opacity: 0; transform: translateY(6px) scale(.86); } 70% { transform: translateY(-2px) scale(1.02); } }
+@keyframes dica-sai { to { opacity: 0; transform: translateY(4px) scale(.94); } }
+@keyframes dica-alerta {
+  50% { box-shadow:
+    inset 0 3px 0 #ffffff12, inset 0 -3px 0 #00000040,
+    0 -3px 0 0 var(--cor-dica), 0 3px 0 0 var(--cor-dica), -3px 0 0 0 var(--cor-dica), 3px 0 0 0 var(--cor-dica),
+    0 -6px 0 0 var(--sombra), 0 6px 0 0 var(--sombra), -6px 0 0 0 var(--sombra), 6px 0 0 0 var(--sombra),
+    -3px -3px 0 0 var(--sombra), 3px -3px 0 0 var(--sombra), -3px 3px 0 0 var(--sombra), 3px 3px 0 0 var(--sombra),
+    0 12px 0 0 #00000059, 0 0 0 9px color-mix(in srgb, var(--cor-dica) 35%, transparent); }
+}
+
+/* menos movimento: o balão só aparece e some, sem pulo nem pulsar */
+@media (prefers-reduced-motion: reduce) {
+  .dica-balao .dica-corpo, .dica-balao.entrando .dica-corpo, .dica-balao.saindo .dica-corpo, .dica-balao.tom-perigo .dica-corpo { animation: none !important; }
+}
+body.sem-movimento .dica-balao .dica-corpo { animation: none !important; }
+
+/* =========================================================== Como jogar: ilustrações novas */
+/* 14 capítulos: abas mais baixas para caber em 720 px de altura */
+.tela-como-jogar .abas-livro { gap: 6px; }
+.tela-como-jogar .abas-livro [role="tab"] { padding: 6px 12px; font-size: var(--fp1); }
+
+/* botão de religar as dicas, ao pé do livro */
+.religar-dicas { display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 13px; color: var(--apagado); }
+.religar-dicas button { padding: 6px 14px; font-size: 13px; }
+
+/* Primeiros passos: um tile, o herói e o balão de dica */
+.il-passos { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.il-passos .losangos { display: grid; grid-template-columns: repeat(5, 44px); gap: 3px; transform: rotateX(55deg) rotateZ(45deg); margin: 30px 0 10px; }
+.il-passos .losangos i { height: 44px; background: #3a5a3a; box-shadow: inset 0 0 0 2px #00000040; }
+.il-passos .losangos i.luz { background: #fff1b8; opacity: .75; animation: pisca 1.2s steps(2) infinite; }
+.il-passos .losangos i.eu { background: #6fb8ff; }
+.il-passos .heroi { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -78%); filter: drop-shadow(0 4px 0 #00000080); }
+.il-passos .balao-il {
+  position: absolute; left: 50%; top: 8px; transform: translateX(-20%); width: 190px; padding: 6px 9px; font-size: 12px; line-height: 1.3;
+  color: var(--texto); background: var(--painel-2); box-shadow: 0 0 0 3px var(--defesa), 0 0 0 6px var(--sombra);
+}
+.il-passos .balao-il b { color: var(--ouro-claro); }
+
+/* armas e munição: arma + família de munição */
+.il-armas { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 380px; }
+.arma-linha { display: grid; grid-template-columns: 48px 18px auto 1fr; align-items: center; gap: 8px; padding: 6px 10px; background: var(--painel);
+  box-shadow: 0 0 0 2px var(--borda), 0 0 0 4px var(--sombra); }
+.arma-linha img { width: 48px; height: 48px; object-fit: contain; image-rendering: pixelated; }
+.arma-linha .municoes { display: flex; gap: 4px; }
+.arma-linha .municoes img { width: 32px; height: 32px; background: #2a1f17; box-shadow: 0 0 0 2px #170f0a; }
+.arma-linha .seta-mun { color: var(--ouro); font-weight: 900; text-align: center; }
+.arma-linha small { color: var(--apagado); font-size: 12px; text-align: right; }
+
+/* telegrafia: inimigo marcando tiles e o herói saindo da área */
+.il-telegrafia .arena > i.laranja { background: #d9822b; animation: pisca 900ms steps(2) infinite; }
+.il-telegrafia .arena > i.seguro { background: #3a5a3a; box-shadow: inset 0 0 0 2px var(--suporte); }
+.il-telegrafia .legenda-il { display: flex; gap: 14px; justify-content: center; margin-top: 10px; font-size: 12px; color: var(--apagado); }
+.il-telegrafia .legenda-il i { display: inline-block; width: 12px; height: 12px; margin-right: 5px; vertical-align: -1px; box-shadow: 0 0 0 2px var(--sombra); }
+.il-telegrafia .legenda-il .vermelho { background: #b8364f; } .il-telegrafia .legenda-il .laranja { background: #d9822b; }
+.il-telegrafia .legenda-il .seguro { background: #3a5a3a; }
+.il-telegrafia .heroi-il { position: absolute; line-height: 0; filter: drop-shadow(0 3px 0 #00000080); }
+
+/* Mercador: retrato e as quatro abas */
+.il-mercador { display: flex; align-items: center; gap: 18px; }
+.il-mercador .retrato-mercador { width: 128px; height: 128px; image-rendering: pixelated; box-shadow: 0 0 0 3px var(--ouro-escuro), 0 0 0 6px var(--sombra); background: #1b1626; }
+.il-mercador .fala { position: relative; max-width: 190px; padding: 8px 10px; font: italic 700 14px var(--fonte-serifa); color: var(--tinta);
+  background: var(--pergaminho); box-shadow: 0 0 0 3px var(--pergaminho-borda), 0 0 0 6px var(--sombra); }
+.il-mercador ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; font-size: 12px; }
+.il-mercador li { display: flex; align-items: center; gap: 6px; padding: 4px 8px; background: var(--painel); box-shadow: 0 0 0 2px var(--borda); color: var(--texto); }
+
+/* nível e regiões: barra de XP e regiões com cadeado */
+.il-nivel { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 400px; }
+.il-nivel .xp-il { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.il-nivel .xp-barra { flex: 1; height: 14px; background: var(--painel-3); box-shadow: 0 0 0 2px var(--sombra); }
+.il-nivel .xp-barra span { display: block; height: 100%; width: 62%; background: linear-gradient(90deg, var(--ouro-escuro), var(--ouro-claro)); }
+.il-nivel ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.il-nivel li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11.5px; color: var(--apagado); }
+.il-nivel li img { width: 88px; height: 59px; image-rendering: pixelated; box-shadow: 0 0 0 2px var(--sombra); }
+.il-nivel li.trancada img { filter: grayscale(1) brightness(.55); }
+.il-nivel li .cadeado { position: absolute; top: 18px; font-size: 18px; text-shadow: 2px 2px 0 var(--sombra); }
+.il-nivel li b { color: var(--texto); }
+
+/* Mapa do Chefe: dragão no centro, grupos nas bordas e a maré fechando */
+.il-pvpve { position: relative; width: 280px; height: 220px; background: radial-gradient(circle at 50% 50%, #3a3052 0 46%, #241c33 47% 62%, #4a1830 63%);
+  box-shadow: 0 0 0 3px var(--ataque), 0 0 0 6px var(--sombra); overflow: hidden; }
+.il-pvpve .dragao { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -58%); line-height: 0; }
+.il-pvpve .grupo-il { position: absolute; display: flex; padding: 2px 4px; font-size: 10.5px; font-weight: 800; color: var(--tinta); }
+.il-pvpve .grupo-il.g1 { left: 10px; top: 12px; background: var(--defesa); }
+.il-pvpve .grupo-il.g2 { right: 10px; bottom: 12px; background: var(--suporte); }
+.il-pvpve .grupo-il.g3 { right: 10px; top: 12px; background: var(--ouro); }
+.il-pvpve .portal-il { position: absolute; width: 14px; height: 18px; background: radial-gradient(circle, #e9fbff, #4bd0e0 50%, #2a6f9e);
+  box-shadow: 0 0 0 2px var(--sombra), 0 0 12px #4bd0e0; }
+.il-pvpve .portal-il.fechado { filter: grayscale(1) brightness(.6); box-shadow: 0 0 0 2px var(--sombra); }
+.il-pvpve .mare { position: absolute; left: 8px; bottom: 8px; padding: 2px 6px; font-size: 11px; font-weight: 800; color: var(--texto);
+  background: #4a1830; box-shadow: 0 0 0 2px var(--ataque); }
+
+/* atalhos do Como jogar */
+.il-atalhos { width: 100%; border-collapse: collapse; font-size: 13px; }
+.il-atalhos td { padding: 5px 8px; border-top: 2px dotted #514a8a55; color: var(--texto); }
+.il-atalhos td:first-child { white-space: nowrap; width: 1%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .il-passos .losangos i.luz, .il-telegrafia .arena > i.laranja { animation: none !important; }
+}

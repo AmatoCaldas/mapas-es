@@ -1,0 +1,4 @@
+/* Entrada do CSS do cliente (importada por main.ts). Cada tela importa o próprio arquivo de
+   estilos/; aqui ficam só a base (tokens, molduras, botões) e a tela da partida. */
+@import "./estilos/base.css";
+@import "./estilos/jogo.css";

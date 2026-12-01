@@ -1,10 +1,39 @@
-# MAPAS — Arquitetura e Qualidade de Software (recorte público)
+# MAPAS — Arquitetura e Qualidade de Software
 
-> **Este repositório é um recorte, não o jogo.** Foi montado para a entrega do trabalho prático da
-> disciplina **DCC061 – Engenharia de Software** (UFJF, Prof. Fabrício Martins Mendonça), com os temas
-> **Arquitetura de Software** e **Qualidade de Software**. Contém só o necessário para avaliar o trabalho:
-> o documento, os slides, as decisões de arquitetura e o código que as verifica. O jogo completo (motor,
-> regras, conteúdo, arte e infraestrutura) fica num repositório privado.
+> Repositório da entrega do trabalho prático da disciplina **DCC061 – Engenharia de Software** (UFJF,
+> Prof. Fabrício Martins Mendonça), com os temas **Arquitetura de Software** e **Qualidade de Software**.
+> Contém o documento, os slides, as decisões de arquitetura, **o jogo executável e todos os seus testes**.
+
+## Rodar todos os testes
+
+```bash
+bash testar_tudo.sh
+```
+
+| Etapa | O que roda | Precisa de |
+|---|---|---|
+| 1 | Cliente: checagem de tipos, testes, regras de arquitetura e cobertura com patamar | Node 22+ |
+| 2 | Servidor: regras de arquitetura (grafo de importações, migrações imutáveis, `RNxx`) | Python 3.9+ |
+| 3 | Demonstração: a regra "só o `api.ts` faz HTTP" na v3 (falha) e no código atual (passa) | Node 22+ |
+| 4 | Servidor: todos os testes contra um PostgreSQL criado do zero | PostgreSQL 14 no `PATH` ou em `PGBIN` |
+
+Sem PostgreSQL na máquina: `bash testar_tudo.sh --sem-banco` roda as etapas 1 a 3. As quatro etapas também
+rodam a cada alteração na integração contínua deste repositório (aba **Actions**,
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+
+## Jogar localmente
+
+```bash
+# 1. banco (cria o cluster na primeira vez; macOS/Linux: defina PGBIN com a pasta bin do PostgreSQL 14)
+python3 projeto/jogo/servidor/banco_dev.py iniciar
+# 2. servidor, na porta 8001 (use o Python do .venv criado pelo testar_tudo.sh)
+.venv/bin/python projeto/jogo/servidor/main.py
+# 3. cliente, noutro terminal, na porta 5173
+npm --prefix projeto/jogo/cliente install && npm --prefix projeto/jogo/cliente run dev
+```
+
+Abra http://localhost:5173. A tela de login tem botões de contas de teste; para jogar em dupla no mesmo
+computador, abra uma janela anônima com outra conta.
 
 ## O que está aqui
 
@@ -14,31 +43,30 @@
 | [`engsoft/`](engsoft/LEIAME.md) | Fontes do documento e dos slides, figuras, gerador de PDF, script de medição e demonstração |
 | [`projeto/jogo/docs/arquitetura/`](projeto/jogo/docs/arquitetura/ARQUITETURA.md) | Visão de arquitetura (modelo C4) e as 8 decisões registradas como ADRs |
 | [`projeto/jogo/docs/qualidade/`](projeto/jogo/docs/qualidade/QUALIDADE.md) | Plano de qualidade: o que é verificado, onde e com qual ferramenta |
+| [`projeto/jogo/servidor/`](projeto/jogo/servidor/) | O servidor do jogo: `main.py` (REST), `motor/` (casos de uso, domínio e WebSocket), `sql/` (migrações) e `testes/` |
+| [`projeto/jogo/cliente/`](projeto/jogo/cliente/) | O cliente do jogo (TypeScript + Phaser) e seus testes (`src/**/*.teste.mjs`) |
+| [`projeto/jogo/servidor/sql/21_golpes.sql`](projeto/jogo/servidor/sql/21_golpes.sql) | **Decisão 1**: a jogada validada num gatilho do PostgreSQL (`fn_processar_jogada`, recusas `RNxx`) |
 | [`projeto/jogo/servidor/motor/banco.py`](projeto/jogo/servidor/motor/banco.py) | **Decisão 2**: o adaptador único de acesso ao PostgreSQL |
-| [`projeto/jogo/servidor/sql/TRECHO_21_golpes_RN13.sql`](projeto/jogo/servidor/sql/TRECHO_21_golpes_RN13.sql) | **Decisão 1**: trecho de uma regra do jogo validada no banco (gatilho com mensagem `RNxx`) |
-| [`projeto/jogo/servidor/testes/test_arquitetura.py`](projeto/jogo/servidor/testes/test_arquitetura.py) | Regras de arquitetura do servidor escritas como teste (grafo de importações, migrações imutáveis) |
+| [`projeto/jogo/servidor/testes/test_arquitetura.py`](projeto/jogo/servidor/testes/test_arquitetura.py) | Regras de arquitetura do servidor escritas como teste |
 | [`projeto/jogo/cliente/src/api.ts`](projeto/jogo/cliente/src/api.ts) | O único ponto do cliente que faz HTTP |
 | [`projeto/jogo/cliente/src/arquitetura.teste.mjs`](projeto/jogo/cliente/src/arquitetura.teste.mjs) | Regras de arquitetura do cliente escritas como teste (**a evidência principal**) |
+| [`engsoft/demo/erosao.sh`](engsoft/demo/erosao.sh) | A demonstração: a mesma regra antes e depois da correção |
 | [`engsoft/demo/correcao.diff`](engsoft/demo/correcao.diff) | A correção da erosão: os dois arquivos que faziam HTTP por conta própria |
-| [`engsoft/demo/saida_erosao.txt`](engsoft/demo/saida_erosao.txt) | Saída real da regra rodada antes (falha) e depois (passa) da correção |
-| [`.github/ci-do-repositorio-completo.yml`](.github/ci-do-repositorio-completo.yml) | O pipeline de integração contínua do repositório completo (aqui só para leitura) |
-| `ruff.toml`, `.coveragerc`, `package.json`, `PUBLICADAS.sha256` | Configuração da análise estática, da cobertura e o manifesto das migrações publicadas |
+| [`engsoft/demo/saida_erosao.txt`](engsoft/demo/saida_erosao.txt) | Saída registrada da demonstração |
+| [`engsoft/demo/antes_v3/`](engsoft/demo/antes_v3/) | Cópia do `cliente/src` da v3 publicada, usada pela demonstração |
+| [`projeto/sql/`](projeto/sql/) | Esquema e regras entregues na disciplina de Banco de Dados (base das migrações do jogo) |
 
-## O que foi retirado, e por quê
+## O que não está aqui
 
-| Retirado | Motivo |
+| Fora | Motivo |
 |---|---|
-| Motor do jogo (IA dos inimigos, geração de andares, chefes, magias, progressão) | É o conteúdo do jogo, não o objeto do trabalho |
-| Migrações do banco com as regras completas (há só o trecho acima) | Idem: balanceamento e regras do jogo |
-| Arte, sprites, sons e catálogos de itens | Conteúdo autoral do jogo |
-| Telas e cena do cliente | Idem |
 | Infraestrutura de publicação (servidor, domínio, imagem Docker, scripts de implantação) | Informação sensível de operação |
-| Histórico do Git e as versões v1, v2 e v3 | Expõe o jogo inteiro; os números medidos estão em [`engsoft/evolucao/evolucao.md`](engsoft/evolucao/evolucao.md) |
+| Histórico do Git das versões v1, v2 e v3 | Fica no repositório de desenvolvimento; os números medidos estão em [`engsoft/evolucao/evolucao.md`](engsoft/evolucao/evolucao.md) e a demonstração usa a cópia em `engsoft/demo/antes_v3/` |
+| Arte-fonte e notas internas de planejamento | Não são objeto do trabalho |
 
-Por isso **os testes e scripts daqui são para leitura**: eles rodam sobre o jogo completo, no CI do
-repositório privado. As saídas que o documento cita foram registradas nos arquivos acima. Links que apontam
-para arquivos retirados aparecem marcados como *(repositório completo)*. O acesso ao repositório completo
-pode ser concedido ao professor para avaliação, se solicitado.
+O script [`engsoft/evolucao/medir.py`](engsoft/evolucao/medir.py) é o único que depende do histórico completo:
+ele extrai cada versão do Git para medir. O acesso ao repositório de desenvolvimento pode ser concedido ao
+professor, se solicitado.
 
-Este recorte é gerado automaticamente por [`engsoft/publico/montar.py`](engsoft/publico/montar.py), a partir de uma
-lista explícita de arquivos permitidos, e passa por uma varredura de dados sensíveis antes de cada publicação.
+Este repositório é gerado por [`engsoft/publico/montar.py`](engsoft/publico/montar.py), a partir de uma lista
+explícita de pastas, e passa por uma varredura de dados sensíveis antes de cada publicação.

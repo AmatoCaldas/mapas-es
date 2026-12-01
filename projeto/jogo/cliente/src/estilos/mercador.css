@@ -1,0 +1,208 @@
+/* O Mercador (pacote P): banca à esquerda, mochila e baú à direita. Só os tokens do contrato e os
+   internos da base (painel-2/3, ouro-claro/escuro, sombra…); molduras em pixel como no resto da interface. */
+
+.mer-tela { gap: 14px; }
+.mer-corpo { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; }
+.mer-banca { flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 16px; }
+.mer-mochila { flex: 0 1 auto; display: flex; flex-direction: column; gap: 10px; padding: 16px 18px; max-width: 100%; }
+.mer-mochila .titulo-secao { margin: 0; }
+.mer-mochila .titulo-secao small { font-family: var(--fonte-numero); letter-spacing: 0; text-transform: none; }
+.mer-nota { margin: 0; font-size: 13px; }
+.mer-bau .mc-casas { max-height: 172px; overflow: auto; }
+
+/* ---------- carteira (topo) ---------- */
+.mer-carteira { display: flex; gap: 14px; align-items: center; }
+.mer-nivel b { color: var(--ouro-claro); font-size: 16px; }
+.mer-ouro { position: relative; font-size: 18px; color: var(--ouro-claro); }
+.mer-ouro.ganhou { animation: mer-ganhou 650ms var(--curva); }
+.mer-ouro.gastou { animation: mer-gastou 450ms var(--curva); }
+@keyframes mer-ganhou { 30% { transform: scale(1.18); box-shadow: 0 0 0 2px var(--ouro), 0 0 0 4px var(--sombra), 0 0 22px var(--ouro); } }
+@keyframes mer-gastou { 30% { transform: translateY(3px) scale(.96); } }
+.mer-delta { position: absolute; right: 6px; top: -4px; font: 700 15px var(--fonte-numero); pointer-events: none;
+  text-shadow: 0 2px 0 var(--sombra); animation: mer-sobe 1.2s var(--curva) forwards; }
+.mer-delta.mais { color: var(--suporte); }
+.mer-delta.menos { color: var(--ataque); }
+@keyframes mer-sobe { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-34px); } }
+
+/* moeda: quadro 0 de ui/icones.png (16 px) */
+.mer-moeda-ico, .mer-moeda-voando { display: inline-block; width: 16px; height: 16px; flex: none; image-rendering: pixelated;
+  background: url(/assets/ui/icones.png) 0 0 / 288px 16px no-repeat; }
+.mer-moeda-voando { position: fixed; left: -8px; top: -8px; z-index: 80; pointer-events: none; width: 20px; height: 20px;
+  background-size: 360px 20px; filter: drop-shadow(0 2px 0 var(--sombra)); }
+.mer-preco { display: inline-flex; align-items: center; gap: 6px; }
+.mer-preco b { font-weight: 700; }
+
+/* ---------- o Mercador: retrato e balão ---------- */
+.mer-cabeca { display: flex; gap: 18px; align-items: center; }
+.mer-retrato { position: relative; width: 128px; height: 128px; flex: none; overflow: hidden;
+  background: radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--ouro) 18%, var(--painel-3)), var(--painel-2) 70%);
+  box-shadow: 0 0 0 3px var(--borda), 0 0 0 6px var(--sombra); }
+.mer-retrato img { width: 100%; height: 100%; image-rendering: pixelated; animation: mer-respira 2.8s steps(2) infinite; transform-origin: bottom; }
+.mer-retrato.falando img { animation: mer-fala 420ms steps(3), mer-respira 2.8s 420ms steps(2) infinite; }
+@keyframes mer-respira { 50% { transform: translateY(2px); } }
+@keyframes mer-fala { 33% { transform: translateY(-4px); } 66% { transform: translateY(1px); } }
+.mer-retrato::after { content: ""; position: absolute; inset: 0; pointer-events: none;     /* brasa de lamparina */
+  background: radial-gradient(circle at 30% 85%, #f5a13a33, transparent 45%); animation: mer-pisca 1.6s steps(3) infinite; }
+.mer-capuz { display: none; }
+.mer-retrato.sem-imagem img { display: none; }
+.mer-retrato.sem-imagem .mer-capuz { display: block; position: absolute; inset: 18px 22px 0; background: #0f0c17;
+  clip-path: polygon(50% 0, 64% 6%, 76% 18%, 84% 34%, 88% 54%, 100% 100%, 0 100%, 12% 54%, 16% 34%, 24% 18%, 36% 6%); }
+.mer-capuz i { position: absolute; top: 46%; width: 9px; height: 5px; background: #ffd27a; box-shadow: 0 0 8px #ffb347; }
+.mer-capuz i:first-child { left: 32%; } .mer-capuz i:last-child { right: 32%; }
+
+.mer-balao { position: relative; flex: 1; min-width: 0; padding: 14px 18px 12px; color: var(--tinta);
+  background: radial-gradient(circle at 18% 12%, #ffffff55, transparent 40%), var(--pergaminho);
+  box-shadow: 0 0 0 3px var(--pergaminho-borda), 0 0 0 6px var(--sombra), 0 9px 0 #00000055; }
+.mer-balao::before { content: ""; position: absolute; left: -15px; top: 40%; width: 12px; height: 16px; background: var(--pergaminho);
+  clip-path: polygon(100% 0, 0 50%, 100% 100%); filter: drop-shadow(-3px 0 0 var(--pergaminho-borda)); }
+.mer-fala { margin: 0 0 6px; min-height: 2.6em; font: italic 600 19px/1.35 var(--fonte-serifa); color: #3a1d52; }
+.mer-renova { color: #6b5a7a; font-size: 12px; letter-spacing: .04em; }
+
+/* ---------- abas ---------- */
+.mer-abas { display: flex; gap: 8px; flex-wrap: wrap; }
+.mer-aba { padding: 8px 14px; }
+.mer-aba kbd { margin-right: 4px; }
+.mer-aba[aria-selected="true"] { transform: translateY(-2px); }
+.mer-aviso-partida { padding: 8px 12px; font-weight: 700; color: var(--texto);
+  background: color-mix(in srgb, var(--perigo) 30%, var(--painel-2)); box-shadow: 0 0 0 2px var(--perigo), 0 0 0 4px var(--sombra); }
+
+/* ---------- painel ---------- */
+.mer-painel { min-height: 300px; max-height: calc(100vh - 360px); overflow: auto; padding: 4px 6px 6px 2px;
+  display: flex; flex-direction: column; gap: 14px; transition: opacity var(--rapido); }
+.mer-painel.ocupado { opacity: .7; pointer-events: none; }
+.mer-carregando { display: flex; gap: 12px; align-items: center; color: var(--apagado); }
+
+.mer-icone { width: 72px; height: 72px; flex: none; display: grid; place-items: center; position: relative;
+  background: var(--painel-2); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--mc-r, var(--borda)) 70%, transparent),
+  0 0 0 2px var(--sombra); }
+.mer-icone.grande { width: 104px; height: 104px; }
+.mer-icone img { image-rendering: pixelated; }
+.mer-icone .mc-placeholder { position: absolute; }
+
+/* vitrine (comprar) */
+.mer-vitrine { padding-top: 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+.mer-oferta { position: relative; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; gap: 8px 12px;
+  padding: 12px; background: var(--painel-2);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mc-r) 55%, var(--borda)), 0 0 0 4px var(--sombra), 0 7px 0 #00000055;
+  transition: transform var(--rapido) var(--curva), box-shadow var(--rapido); }
+.mer-oferta:hover { transform: translateY(-3px);
+  box-shadow: 0 0 0 2px var(--mc-r), 0 0 0 4px var(--sombra), 0 10px 0 #00000055, 0 0 18px color-mix(in srgb, var(--mc-r) 35%, transparent); }
+.mer-oferta.em-oferta { background: color-mix(in srgb, var(--ouro) 10%, var(--painel-2)); }
+.mer-oferta-info { min-width: 0; }
+.mer-oferta h4, .mer-detalhe h3 { margin: 0; font-family: var(--fonte-titulo); font-size: var(--fp1); color: var(--mc-r); line-height: 1.2; }
+.mer-oferta h4 small { color: var(--texto); font-family: var(--fonte-texto); font-size: 13px; }
+.mer-raridade { margin: 2px 0 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--apagado); }
+.mer-stats { margin: 4px 0 0; font-size: 13px; color: var(--texto); }
+.mer-efeito { font-weight: 700; }
+.mer-oferta-preco { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
+.mer-oferta-preco button { padding: 7px 14px; }
+.mer-oferta-preco s { font-size: 13px; }
+.mer-falta { color: var(--ataque); font-size: 12px; }
+.mer-fita { position: absolute; top: -9px; right: 10px; z-index: 1; padding: 3px 8px 2px; font: 700 10px/1 var(--fonte-texto);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--tinta); background: var(--ouro-claro);
+  box-shadow: 0 0 0 2px var(--sombra); animation: mer-balanca 2.4s ease-in-out infinite; }
+@keyframes mer-balanca { 50% { transform: rotate(-3deg) translateY(-1px); } }
+
+/* detalhe (vender / melhorar) */
+.mer-detalhe { display: flex; gap: 16px; align-items: flex-start; padding: 14px; background: var(--painel-2);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--mc-r) 55%, var(--borda)), 0 0 0 4px var(--sombra); }
+.mer-detalhe-info { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.mer-detalhe h3 { font-size: var(--fp2); }
+.mer-desc { margin: 0; font-size: 13px; font-style: italic; }
+.mer-mais { color: var(--ouro-claro); font-family: var(--fonte-numero); }
+.mer-acao { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mer-acao .mer-preco { margin-left: 4px; }
+.mer-alerta { margin: 0; font-size: 13px; color: var(--ouro-claro); }
+.mer-qtd { display: flex; align-items: center; gap: 8px; }
+.mer-qtd output { min-width: 2.2em; text-align: center; font-size: 18px; color: var(--ouro-claro); }
+
+.mer-niveis { display: flex; gap: 6px; }
+.mer-niveis i { width: 18px; height: 18px; background: var(--painel-3); box-shadow: 0 0 0 2px var(--sombra);
+  clip-path: polygon(50% 0, 62% 35%, 100% 38%, 70% 60%, 80% 100%, 50% 76%, 20% 100%, 30% 60%, 0 38%, 38% 35%); }
+.mer-niveis i.cheio { background: var(--ouro); }
+.mer-ganho { margin: 0; font-size: 16px; }
+.mer-ganho .sobe { color: var(--suporte); }
+.mer-brilho { animation: mer-brilho 900ms var(--curva); }
+@keyframes mer-brilho { 30% { filter: brightness(1.8) drop-shadow(0 0 10px var(--ouro)); } }
+
+.mer-atalhos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 13px; }
+.mer-atalhos button { display: inline-flex; align-items: center; gap: 8px; }
+.mer-vazio { display: flex; gap: 16px; align-items: center; padding: 22px 18px; color: var(--apagado);
+  background: repeating-linear-gradient(45deg, #ffffff06 0 8px, transparent 8px 16px), var(--painel-2);
+  box-shadow: 0 0 0 2px var(--borda), 0 0 0 4px var(--sombra); }
+.mer-vazio p { margin: 0; font-size: 15px; }
+.mer-seta { font-size: 28px; color: var(--ouro); animation: mer-aponta 1.1s ease-in-out infinite; }
+@keyframes mer-aponta { 50% { transform: translateX(6px); } }
+
+/* ampliações */
+.mer-ampliacoes { display: flex; flex-direction: column; gap: 14px; }
+.mer-ampliacao { display: grid; grid-template-columns: 96px 1fr auto; gap: 16px; align-items: center; padding: 14px;
+  background: var(--painel-2); box-shadow: 0 0 0 2px var(--borda), 0 0 0 4px var(--sombra); }
+.mer-ampliacao h4 { margin: 0; font-family: var(--fonte-titulo); font-size: var(--fp1); color: var(--ouro-claro); }
+.mer-ampliacao p { margin: 4px 0 0; font-size: 13px; }
+.mer-de-para { font-size: 15px !important; color: var(--texto); }
+.mer-de-para b { color: var(--suporte); }
+.mer-amp-figura { display: grid; place-items: center; min-height: 72px; }
+.mer-mini { display: grid; grid-template-columns: repeat(var(--c), 9px); gap: 2px; }
+.mer-mini i { width: 9px; height: 9px; background: var(--painel-3); box-shadow: 0 0 0 1px var(--sombra); }
+.mer-mini i.nova { background: var(--suporte); animation: mer-pisca 1.2s steps(2) infinite; }
+.mer-amp-ico { width: 48px; height: 48px; image-rendering: pixelated; background: url(/assets/ui/icones.png) no-repeat;
+  background-size: 864px 48px; }
+.mer-amp-bau { background-position: -192px 0; }
+.mer-amp-bolso { background-position: -144px 0; filter: hue-rotate(160deg) saturate(1.4); }
+
+/* item escolhido na grade / no baú */
+.mc-peca.mer-sel, .mc-casa.mer-sel { outline: 3px solid var(--ouro-claro); outline-offset: 2px; z-index: 3;
+  animation: mer-escolhido 1.2s ease-in-out infinite; }
+@keyframes mer-escolhido { 50% { outline-color: var(--ouro); } }
+
+/* forma da peça (v3): o espaço que ela ocupa e o aviso de quando a compra vai para o baú */
+.mer-forma { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 4px 0 0; font-size: 12px; color: var(--apagado); }
+.mer-espaco { display: inline-flex; align-items: center; gap: 6px; }
+.mer-espaco .mc-mini-forma { gap: 1px; }
+.mer-vai-bau { padding: 2px 6px; font-weight: 700; color: var(--tinta); background: var(--ouro-claro); box-shadow: 0 0 0 2px var(--sombra); }
+
+/* seletor Banca / Mochila: só no celular */
+.mer-vistas { display: none; }
+
+@media (max-width: 1100px) {
+  .mer-painel { max-height: none; }
+  .mer-retrato { width: 96px; height: 96px; }
+}
+
+/* ---------- celular (360–760 px): uma coisa por vez, botões de 44 px ---------- */
+@media (max-width: 760px) {
+  .mer-tela.tela-interna { padding: calc(12px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right))
+    calc(24px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left)); gap: 10px; }
+  .mer-vistas { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mer-vistas [role="tab"] { min-height: 44px; --bg: var(--painel-3); --fg: var(--texto); --aresta: #221e34; --brilho: #ffffff1c; }
+  .mer-vistas [role="tab"][aria-selected="true"] { --bg: var(--ouro); --fg: var(--tinta); --aresta: var(--ouro-escuro); --brilho: #ffffff66; }
+  .mer-corpo[data-vista="banca"] .mer-mochila, .mer-corpo[data-vista="mochila"] .mer-banca { display: none; }
+  .mer-banca { flex-basis: 100%; padding: 12px 10px; gap: 10px; }
+  .mer-mochila { flex: 1 1 100%; align-items: center; padding: 12px 8px; }
+  .mer-mochila .titulo-secao, .mer-mochila .mer-nota, .mer-mochila .mc-bolso, .mer-mochila .js-bau, .mer-mochila .js-bolso { align-self: stretch; }
+  .mer-cabeca { gap: 12px; }
+  .mer-retrato { width: 72px; height: 72px; }
+  .mer-fala { font-size: 15px; min-height: 2.7em; }
+  .mer-balao { padding: 10px 12px 8px; }
+  .mer-abas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .mer-aba { min-height: 44px; padding: 6px 4px; font-size: 13px; }
+  .mer-painel { min-height: 0; padding: 4px 2px; }
+  .mer-vitrine { grid-template-columns: 1fr; gap: 12px; }
+  .mer-oferta-preco button { min-height: 44px; }
+  .mer-detalhe { flex-direction: column; align-items: center; text-align: center; }
+  .mer-detalhe-info { align-items: center; }
+  .mer-acao button { width: 100%; min-height: 48px; }
+  .mer-qtd button { min-width: 44px; min-height: 44px; }
+  .mer-ampliacao { grid-template-columns: 64px 1fr; }
+  .mer-amp-pe { grid-column: 1 / -1; display: flex; justify-content: flex-end; }
+  .mer-amp-pe button { min-height: 44px; }
+  .mer-bau .mc-casas { max-height: none; }
+  .mer-carteira { gap: 8px; }
+  .mer-carteira .mer-nivel { display: none; }      /* o nível aparece no Perfil; aqui o ouro é o que importa */
+}
+@media (prefers-reduced-motion: reduce) {
+  .mer-retrato img, .mer-fita, .mer-seta, .mer-mini i.nova, .mc-peca.mer-sel, .mc-casa.mer-sel { animation: none !important; }
+}
+.sem-movimento .mer-retrato img, .sem-movimento .mer-fita, .sem-movimento .mer-seta { animation: none !important; }
+@keyframes mer-pisca { 50% { opacity: .55; } }

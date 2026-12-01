@@ -1,3 +1,10 @@
 engsoft/saida/
 __pycache__/
 .DS_Store
+node_modules/
+dist/
+.venv/
+.coverage
+.ruff_cache/
+projeto/jogo/.pgdata/
+projeto/jogo/.pgdata.log

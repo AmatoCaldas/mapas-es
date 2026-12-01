@@ -1,0 +1,27 @@
+/* Pacote Y (onda 3): seção PvPvE do lobby — sessões do Mapa do Chefe com grupos e vagas.
+   Só tokens de :root; a cor de cada grupo chega em --cor-grupo. */
+
+.lista-partidas .sessao-pvpve { flex-direction: column; align-items: stretch; gap: 8px; box-shadow: inset 4px 0 0 var(--ataque), 0 0 0 2px var(--sombra); }
+.lista-partidas .sessao-pvpve.fechada { opacity: .6; }
+.sessao-pvpve .pv-cab { display: flex; flex-direction: column; min-width: 0; }
+.tag.pvpve { background: var(--ataque); color: #fff4f0; }
+.pv-prazo { color: var(--ouro-claro); font-weight: 700; }
+.pv-prazo.urgente { color: var(--perigo); animation: pisca 1.2s steps(2) infinite; }
+.pv-grupos { display: flex; flex-direction: column; gap: 6px; }
+.pv-grupo { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 5px 6px;
+  background: var(--painel-2); box-shadow: inset 3px 0 0 var(--cor-grupo); }
+.pv-selo { display: grid; place-items: center; width: 22px; height: 22px; font: 900 12px var(--fonte-numero); color: var(--sombra);
+  background: var(--cor-grupo); box-shadow: 0 0 0 2px var(--sombra); }
+.pv-info { display: flex; flex-direction: column; min-width: 0; }
+.pv-info b { font-family: var(--fonte-texto) !important; font-size: 12.5px; letter-spacing: 0 !important; color: var(--cor-grupo); }
+.pv-info small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pv-info .vagas { margin-top: 2px; }
+.pv-info .vagas i.cheia { background: var(--cor-grupo); box-shadow: 0 0 0 1px var(--sombra); }
+.pv-grupo button { white-space: nowrap; padding: 4px 8px; font-size: 12px; }
+.pv-info b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-novo { align-self: flex-start; --bg: var(--painel-3); --fg: var(--texto); box-shadow: inset 3px 0 0 var(--cor-grupo), 0 0 0 2px var(--sombra); }
+
+/* Mapa do Chefe escolhido: o "sem limite" some do tempo de turno (o timer é obrigatório) */
+.tela-lobby[data-modo="PVPVE"] .segmentado [data-valor="0"] { opacity: .35; text-decoration: line-through; }
+
+body.sem-movimento .pv-prazo.urgente { animation: none; }

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <!-- viewport-fit=cover: o jogo vai até as bordas e o HUD usa env(safe-area-inset-*) para fugir do notch -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#17141f">
+  <title>MAPAS</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <!-- instalável (PWA, sem service worker): abre em tela cheia pelo ícone da tela inicial -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="MAPAS">
+  <link rel="apple-touch-icon" href="/assets/pwa/icone_192.png">
+  <!-- fonte pixel dos títulos (estilos/base.css): sem o preload a 1ª pintura sai em Palatino e reflui -->
+  <link rel="preload" href="/fontes/jersey10.woff" as="font" type="font/woff" crossorigin>
+</head>
+<body>
+  <!-- As telas de menu (login, menu, lobby, perfil, configurações, como jogar…) são criadas
+       por src/telas/*.ts com abrirTela. Só a tela da partida fica aqui: hud.ts, partida.ts e
+       fim.ts (outros pacotes) dependem destes IDs. -->
+  <section id="tela-jogo" class="tela oculta">
+    <div id="canvas"></div>
+    <div id="hud-topo">
+      <div id="hud-partida"></div>
+      <div id="hud-grupo"></div>
+    </div>
+    <div id="hud-log" aria-live="polite"></div>
+    <div id="hud-mao"></div>
+    <button id="btn-pronto">Terminar turno</button>
+    <div id="toasts" aria-live="assertive"></div>
+    <div id="fim" class="oculta" role="dialog" aria-modal="true" aria-labelledby="fim-titulo">
+      <div class="painel"><h2 id="fim-titulo"></h2><p id="fim-texto"></p>
+        <button id="btn-voltar">Voltar ao lobby</button></div></div>
+  </section>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

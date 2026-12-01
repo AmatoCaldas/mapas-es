@@ -1,0 +1,82 @@
+/* Pacote M (v3): mira das cartas (jogo/mira.ts) e retorno do toque (jogo/entrada.ts).
+   A retícula, a área e os números da prévia são desenhados na cena (Phaser); aqui ficam as peças DOM:
+   fantasma da carta, rótulo da prévia, ponto de mira do toque, painel Lançar/Cancelar e o anel do
+   toque longo. Só tokens de :root. */
+
+/* =========================================================== carta sendo arrastada */
+/* menor que a carta e fora do ponto de mira (mira.ts posiciona): o alvo fica à vista */
+.mc-slot.mira-fantasma {
+  position: fixed; z-index: 1000; pointer-events: none; margin: 0; opacity: .88;
+  transform: translate(-50%, -50%) rotate(-5deg) scale(.68); transform-origin: 50% 50%;
+  box-shadow: inset 0 0 0 2px var(--ouro), 0 0 0 2px var(--sombra), 0 10px 0 #00000066;
+  transition: none;
+}
+
+/* rótulo da prévia perto do ponto de mira: "−6 em Goblin" / "✕ Fora do alcance" */
+.mira-rotulo {
+  position: fixed; z-index: 1001; transform: translate(-50%, 0); pointer-events: none; white-space: nowrap;
+  max-width: calc(100vw - 16px); overflow: hidden; text-overflow: ellipsis;
+  padding: 3px 9px; font: 800 13px/1.3 var(--fonte-texto); color: var(--ouro-claro);
+  background: #1d1a2cf0; box-shadow: 0 0 0 2px var(--ouro), 0 0 0 4px var(--sombra), 0 4px 0 4px #0007;
+}
+.mira-rotulo[data-ok="nao"] { color: #ff9cad; box-shadow: 0 0 0 2px var(--ataque), 0 0 0 4px var(--sombra), 0 4px 0 4px #0007; }
+
+/* ponto de mira do toque: o dedo fica embaixo, a mira 80 px acima */
+.mira-ponto {
+  position: fixed; z-index: 1001; width: 26px; height: 26px; margin: -13px 0 0 -13px; pointer-events: none;
+  border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px var(--sombra), inset 0 0 0 2px var(--sombra);
+}
+.mira-ponto::before, .mira-ponto::after { content: ""; position: absolute; left: 50%; top: 50%; background: #fff; box-shadow: 0 0 0 1px var(--sombra); }
+.mira-ponto::before { width: 2px; height: 34px; margin: -17px 0 0 -1px; }
+.mira-ponto::after { width: 34px; height: 2px; margin: -1px 0 0 -17px; }
+
+/* =========================================================== modo tocar */
+.mc-slot.selecionada {
+  transform: translateY(-8px);
+  box-shadow: inset 0 0 0 3px var(--ouro), 0 0 0 2px var(--sombra), 0 0 14px 2px #f5a13a88, 0 8px 0 #00000066;
+  animation: mira-escolhida 1.2s ease-in-out infinite;
+}
+@keyframes mira-escolhida { 50% { box-shadow: inset 0 0 0 3px var(--ouro-claro), 0 0 0 2px var(--sombra), 0 0 20px 5px #f5a13aaa, 0 8px 0 #00000066; } }
+
+.mira-painel {
+  --cor-borda: var(--ouro);
+  position: absolute; left: 50%; bottom: 120px; z-index: 6; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 16px);
+  padding: 8px 10px 8px 14px; background: #1d1a2cf2; box-shadow: var(--moldura);
+  animation: mira-painel-entra 160ms var(--curva) both;
+}
+.mira-painel { --moldura:
+    0 -3px 0 0 var(--cor-borda), 0 3px 0 0 var(--cor-borda), -3px 0 0 0 var(--cor-borda), 3px 0 0 0 var(--cor-borda),
+    0 -6px 0 0 var(--sombra), 0 6px 0 0 var(--sombra), -6px 0 0 0 var(--sombra), 6px 0 0 0 var(--sombra), 0 12px 0 0 #00000066; }
+.mira-info { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.mira-nome { font-family: var(--fonte-titulo); font-size: var(--fp1); letter-spacing: calc(var(--px-fonte) * 1); color: var(--ouro-claro); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; }
+.mira-resumo { font-size: 13px; font-weight: 700; color: var(--apagado); }
+.mira-resumo[data-ok="sim"] { color: var(--texto); }
+.mira-resumo[data-ok="nao"] { color: #ff9cad; }
+.mira-botoes { display: flex; gap: 8px; flex: none; }
+.mira-botoes button { min-height: 44px; min-width: 44px; padding: 8px 14px; font-size: 15px; }
+.mira-lancar:not(:disabled) { color: var(--tinta); background: linear-gradient(180deg, #ffe7a8, var(--ouro)); }
+@keyframes mira-painel-entra { from { opacity: 0; margin-bottom: -10px; } }
+#tela-jogo.sem-conexao .mira-painel { pointer-events: none; filter: grayscale(.85) brightness(.7); }
+
+/* modo da mira no PC (no toque o modo tocar já é o padrão e o arraste continua valendo) */
+#hud-mao button.mc-barra-mira { flex: none; align-self: center; padding: 6px 9px; font-size: 12px; white-space: nowrap; }
+#hud-mao button.mc-barra-mira[aria-pressed="true"] { color: var(--ouro-claro); }
+@media (pointer: coarse) { #hud-mao button.mc-barra-mira { display: none; } }
+
+/* =========================================================== toque longo (entrada.ts) */
+/* o anel só aparece depois de um instante: toque rápido não pisca nada */
+.toque-longo {
+  position: fixed; z-index: 30; width: 64px; height: 64px; margin: -32px 0 0 -32px; pointer-events: none;
+  border-radius: 50%; border: 3px solid var(--ouro-claro); box-shadow: 0 0 0 2px var(--sombra), inset 0 0 0 2px var(--sombra);
+  opacity: 0; transform: scale(.35); animation: toque-longo 360ms ease-out 120ms forwards;
+}
+@keyframes toque-longo { to { opacity: 1; transform: scale(1); } }
+
+body.sem-movimento :is(.mc-slot.selecionada, .mira-painel, .toque-longo) { animation: none; }
+body.sem-movimento .toque-longo { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mc-slot.selecionada, .mira-painel { animation: none; }
+  .toque-longo { animation: none; opacity: 1; transform: none; }
+}

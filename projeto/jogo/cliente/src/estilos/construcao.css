@@ -1,0 +1,19 @@
+/* Tela provisória ("em construção") do Mercador — o pacote P substitui o stub. */
+.tela-construcao .construcao { align-self: center; margin-top: 4vh; max-width: 540px; display: flex; flex-direction: column; align-items: center;
+  gap: 14px; text-align: center; padding: 28px 34px 26px; }
+.construcao h2 { font-size: var(--fp2); color: var(--ouro-claro); text-shadow: 0 3px 0 var(--sombra); }
+.construcao p { margin: 0; color: var(--apagado); line-height: 1.55; }
+.construcao p b { color: var(--texto); }
+
+/* mercador: retrato do F2 ou um capuz com olhos brilhando */
+.retrato-mercador { position: relative; width: 128px; height: 128px; background: radial-gradient(circle at 50% 60%, #2b2240, var(--painel-2));
+  box-shadow: 0 0 0 3px var(--borda), 0 0 0 6px var(--sombra); }
+.retrato-mercador img { width: 100%; height: 100%; image-rendering: pixelated; }
+.retrato-mercador .capuz { display: none; }
+.retrato-mercador.sem-imagem img { display: none; }
+.retrato-mercador.sem-imagem .capuz { display: block; position: absolute; inset: 14px 18px 0; background: #0f0c17;
+  clip-path: polygon(50% 0, 64% 6%, 76% 18%, 84% 34%, 88% 54%, 100% 100%, 0 100%, 12% 54%, 16% 34%, 24% 18%, 36% 6%); }
+.capuz i { position: absolute; top: 46%; width: 9px; height: 5px; background: #ffd27a; box-shadow: 0 0 8px #ffb347; animation: olhos 3.4s steps(1) infinite; }
+.capuz i:first-child { left: 34%; } .capuz i:last-child { right: 34%; }
+@keyframes olhos { 0%, 92% { transform: scaleY(1); } 94% { transform: scaleY(.2); } }
+.mercador .fala { font-family: var(--fonte-serifa); font-style: italic; font-size: 18px; color: var(--ouro-claro); }

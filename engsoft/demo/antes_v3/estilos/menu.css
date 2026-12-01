@@ -1,0 +1,167 @@
+/* Logo, login e menu principal. */
+
+/* ---------------------------------------------------------------- logo */
+.logo { position: relative; display: inline-block; line-height: 0; }
+.logo-img { display: block; width: var(--largura-logo, 576px); height: auto;   /* múltiplos inteiros de 192 px: pixel nítido */ image-rendering: pixelated;
+  filter: drop-shadow(0 6px 0 #0b091199); animation: logo-flutua 3.2s steps(4) infinite alternate; }
+.logo .logo-texto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } /* nome para leitores de tela */
+.logo.sem-imagem .logo-img { display: none; }
+.logo.sem-imagem .logo-texto {
+  position: static; width: auto; height: auto; overflow: visible; clip: auto; display: block; font: 700 var(--fp4)/1 var(--fonte-titulo);
+  letter-spacing: calc(var(--px-fonte) * 3); margin-right: -.14em; text-transform: uppercase; color: transparent;
+  background: linear-gradient(180deg, #fff6d0 0 26%, var(--ouro-claro) 26% 52%, var(--ouro) 52% 78%, var(--ouro-escuro) 78%);
+  -webkit-background-clip: text; background-clip: text;
+  filter: drop-shadow(0 4px 0 var(--contorno)) drop-shadow(3px 0 0 var(--sombra)) drop-shadow(-3px 0 0 var(--sombra))
+          drop-shadow(0 -3px 0 var(--sombra)) drop-shadow(0 6px 0 var(--sombra));
+  animation: logo-flutua 3.2s steps(4) infinite alternate;
+}
+@keyframes logo-flutua { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+.lema { margin: 4px 0 0; color: var(--apagado); font-family: var(--fonte-serifa); font-style: italic; letter-spacing: .04em;
+  text-shadow: 0 2px 0 var(--sombra); }
+
+/* ---------------------------------------------------------------- login */
+.tela-login { padding: 4vh 16px; }
+.login-palco { display: flex; flex-direction: column; align-items: center; gap: 10px; width: min(440px, 100%); }
+.login-palco .lema { white-space: nowrap; }
+.logo-login { --largura-logo: 384px; --tamanho-logo: clamp(64px, 7vw, 96px); margin-bottom: 4px; }
+.login-palco .lema { text-align: center; margin-bottom: 18px; padding: 2px 12px; color: #c9c3df; background: #0b091199; }   /* legível sobre o horizonte claro */
+.login-cartao { width: 100%; display: flex; flex-direction: column; gap: 14px; padding: 22px 24px 20px; }
+.login-cartao form { display: flex; flex-direction: column; gap: 12px; }
+.login-cartao form button { margin-top: 6px; }
+.abas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 4px; }
+.abas [role="radio"] { --bg: var(--painel-3); --fg: var(--apagado); --aresta: #221e34; --brilho: #ffffff12; }
+.abas [role="radio"][aria-checked="true"] { --bg: var(--pergaminho); --fg: var(--tinta); --aresta: var(--pergaminho-borda); --brilho: #ffffff88; }
+.demo { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; font-size: 12px; color: var(--apagado);
+  padding-top: 12px; border-top: 3px dotted var(--borda); }
+.demo:empty { display: none; }
+.demo > span { flex-basis: 100%; }
+
+/* ---------------------------------------------------------------- menu principal */
+.tela-menu { justify-content: flex-start; align-items: flex-start; padding: max(5vh, 28px) 0 0 clamp(28px, 7vw, 120px); }
+.tela-menu::before { /* sombra à esquerda: o texto sempre legível sobre a cena animada */
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background: linear-gradient(90deg, #0b0911e6 0, #0b0911b3 26%, transparent 58%);
+}
+.menu-coluna { display: flex; flex-direction: column; align-items: flex-start; max-width: 620px; }
+.menu-lista { list-style: none; margin: clamp(14px, 3vh, 30px) 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.menu-lista > li { animation: menu-entra var(--medio) var(--curva) both; animation-delay: calc(var(--i, 0) * 45ms + 140ms); }
+.menu-lista > li:empty { display: none; }
+@keyframes menu-entra { from { opacity: 0; transform: translateX(-18px); } }
+
+.menu-item {
+  --bg: transparent; display: grid; grid-template-columns: auto; justify-items: start; text-align: left;
+  min-width: min(400px, 80vw); padding: 5px 18px 5px 44px; box-shadow: none; color: var(--texto);
+  font: 700 var(--fp2)/1.15 var(--fonte-titulo); letter-spacing: calc(var(--px-fonte) * 2); text-transform: uppercase;
+  text-shadow: 0 3px 0 var(--sombra); transition: background var(--rapido), color var(--rapido), padding var(--medio) var(--curva);
+}
+.menu-item:hover:not(:disabled), .menu-item:active:not(:disabled) { transform: none; filter: none; box-shadow: none; }
+.menu-item:focus-visible { outline: none; }
+.menu-item:focus { color: var(--ouro-claro); padding-left: 52px;
+  background: linear-gradient(90deg, #f5a13a30, #f5a13a14 60%, transparent); box-shadow: inset 3px 0 0 var(--ouro); }
+.menu-item .rotulo { display: inline-flex; align-items: center; gap: 12px; }
+.menu-item .icone-ui { filter: drop-shadow(0 3px 0 var(--sombra)); opacity: .8; transition: opacity var(--rapido), transform var(--medio) var(--curva); }
+.menu-item:focus .icone-ui { opacity: 1; transform: scale(1.12); }
+.menu-item .tag { font-family: var(--fonte-texto); font-size: 9px; text-shadow: none; }
+.menu-item .dica {
+  font: italic 400 14px/1.3 var(--fonte-texto); letter-spacing: .02em; text-transform: none; color: var(--apagado); text-shadow: none;
+  max-height: 0; opacity: 0; overflow: hidden; transition: max-height var(--medio) var(--curva), opacity var(--medio), margin var(--medio);
+}
+.menu-item:focus .dica { max-height: 22px; opacity: 1; margin-top: 3px; }
+.menu-item .cursor {
+  position: absolute; left: 18px; top: calc(5px + .575em); width: 15px; height: 18px; margin-top: -9px; background: var(--ouro);
+  clip-path: polygon(0 0, 34% 0, 34% 17%, 67% 17%, 67% 34%, 100% 34%, 100% 66%, 67% 66%, 67% 83%, 34% 83%, 34% 100%, 0 100%);
+  filter: drop-shadow(0 2px 0 var(--sombra)); opacity: 0; transform: translateX(-10px);
+  transition: opacity var(--rapido), transform var(--medio) var(--curva);
+}
+.menu-item:focus .cursor { opacity: 1; transform: translateX(0); animation: cursor-bate 640ms steps(2) infinite; }
+@keyframes cursor-bate { 50% { translate: 4px 0; } }
+.menu-item.destaque { color: var(--ouro-claro); }   /* no desktop o degrau acima (--fp3) fica grande demais */
+.menu-item.continuar { color: var(--suporte); }
+.menu-item.continuar:focus { color: #9ff0b5; background: linear-gradient(90deg, #3fd06c2e, transparent); box-shadow: inset 3px 0 0 var(--suporte); }
+.menu-item.continuar .cursor { background: var(--suporte); }
+
+.menu-jogador { position: absolute; top: clamp(20px, 4vh, 40px); right: clamp(20px, 4vw, 64px); display: flex; align-items: center; gap: 14px;
+  width: auto; min-width: 230px; max-width: 340px; padding: 12px 16px; animation: menu-entra var(--medio) var(--curva) 420ms both; }
+.menu-retrato { width: 64px; height: 64px; background: var(--painel-2); box-shadow: inset 0 -12px 0 #00000040; }
+.menu-jogador-info { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.menu-jogador .apelido { font-family: var(--fonte-titulo); font-size: var(--fp1); letter-spacing: calc(var(--px-fonte) * 1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-jogador .progresso { margin-top: 4px; }
+.menu-jogador:has([data-progresso]:not([hidden])) { width: 330px; }   /* com nível e ouro, o cartão abre */
+
+.menu-rodape { position: fixed; left: clamp(28px, 7vw, 120px); right: clamp(20px, 4vw, 64px); bottom: 18px; display: flex; flex-wrap: wrap;
+  gap: 8px 22px; font-size: 12px; align-items: center; text-shadow: 0 2px 0 var(--sombra); }
+.menu-rodape kbd { margin-right: 4px; }
+.menu-rodape .versao { margin-left: auto; font-family: var(--fonte-numero); opacity: .7; }
+
+@media (max-height: 760px) {
+  .menu-item { padding-top: 3px; padding-bottom: 3px; }
+  .logo-menu { --largura-logo: 384px; --tamanho-logo: clamp(58px, 6.6vw, 92px); }
+}
+
+@media (max-width: 1366px) { .logo-menu { --largura-logo: 384px; } }
+
+/* ---------------------------------------------------------------- dica do dia (ui/dicas-menu.ts) */
+.menu-dica { display: flex; align-items: center; gap: 12px; margin-top: clamp(12px, 2.4vh, 24px); max-width: 560px; padding: 10px 12px;
+  background: #0b0911b8; box-shadow: 0 0 0 2px var(--borda), 0 0 0 4px var(--sombra); animation: menu-entra var(--medio) var(--curva) 520ms both; }
+.menu-dica p { flex: 1; margin: 0; font-size: 13.5px; line-height: 1.45; color: #d8d2ec; }
+.menu-dica b { color: var(--ouro-claro); }
+.menu-dica-selo { flex: none; display: grid; place-items: center; width: 26px; height: 26px; font: 700 var(--fp1) var(--fonte-titulo); color: var(--tinta);
+  background: var(--ouro); box-shadow: inset 0 -3px 0 var(--ouro-escuro), 0 0 0 2px var(--sombra); }
+.menu-dica button { flex: none; }
+
+/* ---------------------------------------------------------------- bloqueio por abandono (RN50) */
+.menu-bloqueio { margin: 14px 0 0; padding: 10px 16px; max-width: min(520px, calc(100vw - 56px)); --cor-borda: var(--perigo); }
+.menu-bloqueio > b { display: block; }
+.menu-bloqueio .numero { display: inline; color: var(--texto); }
+
+/* ---------------------------------------------------------------- volta obrigatória (expedição em andamento) */
+.tela-volta.tela-interna { justify-content: center; align-items: center; }
+.volta { width: min(560px, 100%); margin: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 16px 0; }
+.volta-cartao { width: 100%; padding: clamp(16px, 4vw, 26px); display: flex; flex-direction: column; gap: 8px; }
+.volta-cartao .retrato { align-self: center; background-color: var(--painel-2); box-shadow: 0 0 0 3px var(--borda), 0 0 0 6px var(--sombra); margin-bottom: 6px; }
+.volta-cartao h2 { margin: 0 0 4px; text-align: center; font-size: var(--fp2); color: var(--ouro-claro); text-shadow: 0 3px 0 var(--sombra); }
+.volta-cartao p { margin: 0; }
+.volta-regras { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--apagado); }
+.volta-regras b { color: var(--texto); }
+.volta-botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+.volta-botoes button { flex: 1 1 180px; min-height: 48px; }
+.volta-confirmar { margin-top: 10px; padding-top: 12px; border-top: 3px dotted var(--borda); }
+
+/* ---------------------------------------------------------------- celular e tablet */
+@media (max-width: 760px) {
+  .tela-login { padding: calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom)); align-items: flex-start; }
+  .logo-login { --largura-logo: min(288px, 74vw); }
+  .login-palco .lema { white-space: normal; font-size: 14px; margin-bottom: 8px; }
+  .login-cartao { padding: 16px 14px; }
+  .login-cartao input:not([type="range"]):not([type="checkbox"]) { font-size: 16px; }    /* 16 px: o iOS não dá zoom no foco */
+
+  .tela-menu { flex-direction: column; align-items: stretch; justify-content: flex-start; gap: 12px;
+    padding: calc(12px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom)); }
+  .tela-menu::before { background: linear-gradient(180deg, #0b0911e6 0, #0b0911b3 60%, #0b091180); }
+  .menu-jogador { position: static; order: -1; width: 100% !important; max-width: none; min-width: 0; padding: 10px 12px; gap: 12px; }
+  .menu-retrato { width: 48px; height: 48px; }
+  .menu-retrato .retrato { --t: 48px !important; }   /* o retrato vem com --t:64px inline */
+  .menu-coluna { max-width: none; align-items: stretch; }
+  .logo-menu { --largura-logo: min(288px, 70vw); align-self: center; }
+  .tela-menu .lema { text-align: center; font-size: 13.5px; }
+  .menu-lista { margin-top: 10px; gap: 4px; }
+  .menu-item { width: 100%; min-width: 0; min-height: 48px; padding: 8px 12px 8px 40px; font-size: var(--fp1); letter-spacing: calc(var(--px-fonte) * 1); }
+  .menu-item.destaque { font-size: var(--fp2); }
+  .menu-item:focus { padding-left: 46px; }
+  .menu-item .cursor { left: 14px; }
+  .menu-item .icone-ui { --t: 24px; }
+  .menu-dica { max-width: none; flex-wrap: wrap; }
+  .menu-dica button { margin-left: auto; }
+  .menu-bloqueio { max-width: none; }
+  .menu-rodape { position: static; justify-content: center; padding: 4px 0 0; }
+  .menu-rodape .versao { margin-left: 0; }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .logo-menu { --largura-logo: 192px; }
+  .menu-item { min-height: 44px; padding-top: 5px; padding-bottom: 5px; }
+}
+/* tablet em pé: o cartão do jogador vai para cima do logo, sem cobrir nada */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .tela-menu { flex-direction: column; padding-top: calc(110px + env(safe-area-inset-top)); }
+  .menu-jogador { top: 20px; }
+}

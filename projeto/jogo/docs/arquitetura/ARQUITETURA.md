@@ -2,7 +2,7 @@
 
 Visão da arquitetura **como ela é hoje** (v3), no modelo C4 (contexto → contêineres → componentes), mais o fluxo
 de uma jogada e o mapa das decisões. O contrato detalhado de mensagens e rotas continua em
-ARQUITETURA_V3.md *(repositório completo)*; o porquê de cada escolha está nos [ADRs](adr/README.md).
+[ARQUITETURA_V3.md](../../ARQUITETURA_V3.md); o porquê de cada escolha está nos [ADRs](adr/README.md).
 
 ## 1. Contexto (C4 nível 1)
 

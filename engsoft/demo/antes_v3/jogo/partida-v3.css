@@ -1,0 +1,146 @@
+/* Pacote V (v3 onda 2): peças novas da partida — painel do Sair/Desistir, passar item (destaque dos
+   cards, botão ⇄, lista da mochila), selos de desconectado/desistiu no card, rótulo de passe na mira
+   e o fim pessoal de quem desistiu. Toque primeiro: alvos de 44 px ou mais. Só tokens de :root. */
+
+/* =========================================================== ícone de estado (12 px, pixel) */
+.ico-estado {
+  display: inline-block; width: 12px; height: 12px; vertical-align: -1px; margin-right: 4px; flex: none;
+  background: var(--ico) no-repeat center / 12px 12px; image-rendering: pixelated;
+}
+.membro .ico-desconectado { width: 14px; height: 14px; background-size: 14px; margin-right: 6px; vertical-align: -2px;
+  animation: v3-pisca 1.4s ease-in-out infinite; }
+@keyframes v3-pisca { 50% { opacity: .35; } }
+
+/* =========================================================== card do grupo */
+.membro.saiu { opacity: .55; filter: grayscale(.7); }
+.membro .selo-desistiu { color: #d8d2ec; font-weight: 800; letter-spacing: .03em; }
+.membro .tempo-fora { white-space: nowrap; }
+.membro.pode-receber { cursor: pointer; }
+.membro-passar {
+  position: absolute; right: 6px; top: 6px; min-width: 30px; height: 26px; padding: 0 6px; font-size: 15px; line-height: 1;
+  color: var(--tinta); background: linear-gradient(180deg, #d9ffe3, var(--suporte));
+  box-shadow: 0 0 0 2px var(--sombra), 0 3px 0 2px #0007; animation: v3-passar 1.6s ease-in-out infinite;
+}
+.membro-passar:hover, .membro-passar:focus-visible { filter: brightness(1.12); outline: none; }
+@keyframes v3-passar { 50% { transform: translateY(-2px); } }
+/* arrastando um item: quem pode receber pulsa; o card sob o dedo acende */
+#hud-grupo .membro.recebe { --cor-borda: var(--suporte) !important; animation: v3-recebe 1s ease-in-out infinite; }
+#hud-grupo .membro.alvo-passe { --cor-borda: var(--ouro-claro) !important; transform: translateY(-3px) scale(1.04);
+  box-shadow: var(--moldura), 0 0 18px 4px #3fd06c88; animation: none; }
+@keyframes v3-recebe { 50% { box-shadow: var(--moldura), 0 0 14px 2px #3fd06c66; } }
+
+/* =========================================================== mira: passar */
+.mira-rotulo[data-ok="passe"] { color: #c8ffd6; box-shadow: 0 0 0 2px var(--suporte), 0 0 0 4px var(--sombra), 0 4px 0 4px #0007; }
+.mira-resumo[data-ok="passe"] { color: #c8ffd6; }
+.mira-painel .mira-passar { color: var(--tinta); background: linear-gradient(180deg, #d9ffe3, var(--suporte)); }
+/* com 3 botões o painel quebra em 2 linhas: o texto em cima, os botões embaixo */
+.mira-painel:has(.mira-passar:not(.oculta)) { flex-wrap: wrap; max-width: min(560px, calc(100vw - 16px)); }
+.mira-painel:has(.mira-passar:not(.oculta)) .mira-info { flex: 1 1 100%; }
+.mira-painel:has(.mira-passar:not(.oculta)) .mira-botoes { flex: 1 1 100%; }
+.mira-painel:has(.mira-passar:not(.oculta)) .mira-passar { flex: 1; }
+
+/* =========================================================== folhas (Sair e Passar) */
+.sair-fundo, .passe-fundo {
+  position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px;
+  background: #0b0911b0; animation: v3-fundo 140ms ease-out both;
+}
+@keyframes v3-fundo { from { opacity: 0; } }
+.sair-folha, .passe-folha {
+  --cor-borda: var(--ouro);
+  display: flex; flex-direction: column; gap: 10px; width: min(460px, 100%); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: 16px 16px 14px; background: var(--painel); box-shadow: var(--moldura);
+  animation: v3-folha 180ms var(--curva) both;
+}
+.sair-folha, .passe-folha { --moldura:
+    0 -3px 0 0 var(--cor-borda), 0 3px 0 0 var(--cor-borda), -3px 0 0 0 var(--cor-borda), 3px 0 0 0 var(--cor-borda),
+    0 -6px 0 0 var(--sombra), 0 6px 0 0 var(--sombra), -6px 0 0 0 var(--sombra), 6px 0 0 0 var(--sombra), 0 12px 0 0 #00000066; }
+@keyframes v3-folha { from { transform: translateY(14px); opacity: 0; } }
+.sair-folha h3, .passe-folha h3 { margin: 0; font: 700 var(--fp1) var(--fonte-titulo); color: var(--ouro-claro); letter-spacing: calc(var(--px-fonte) * 1); }
+.passe-folha header small { color: var(--apagado); font-size: 12px; }
+
+.sair-opcao {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-height: 56px; padding: 10px 14px; text-align: left;
+  font-size: 13px; line-height: 1.4; color: var(--texto); background: var(--painel-2);
+  box-shadow: 0 0 0 2px var(--borda), 0 0 0 4px var(--sombra), 0 5px 0 3px #0007;
+}
+.sair-opcao b { font-size: 15.5px; letter-spacing: .03em; color: var(--texto); }
+.sair-opcao span { color: var(--apagado); font-weight: 400; }
+.sair-opcao em { font-style: normal; color: var(--ouro-claro); }
+.sair-opcao:hover, .sair-opcao:focus-visible { background: var(--painel-3); outline: none; }
+.sair-desistir { box-shadow: 0 0 0 2px var(--ataque), 0 0 0 4px var(--sombra), 0 5px 0 3px #0007; }
+.sair-desistir b { color: #ffb3c0; }
+.sair-desistir.confirmando { background: linear-gradient(180deg, #5a1f2c, #3a1420); animation: v3-treme .25s steps(2) 3; }
+.sair-desistir.confirmando b { color: #fff; }
+@keyframes v3-treme { 50% { transform: translateX(2px); } }
+.sair-continuar { align-self: stretch; min-height: 48px; font-size: 15px; }
+
+.passe-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.passe-item {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 84px; padding: 8px 4px 6px;
+  font-size: 11.5px; line-height: 1.2; color: var(--texto); background: var(--painel-2);
+  box-shadow: 0 0 0 2px var(--cor-r, var(--borda)), 0 0 0 4px var(--sombra);
+}
+.passe-item.r-INCOMUM { --cor-r: var(--incomum); } .passe-item.r-RARO { --cor-r: var(--raro); }
+.passe-item.r-EPICO { --cor-r: var(--epico); } .passe-item.r-LENDARIO { --cor-r: var(--lendario); }
+.passe-item:hover, .passe-item:focus-visible { background: var(--painel-3); outline: none; transform: translateY(-2px); }
+.passe-icone { position: relative; display: block; flex: none; width: 40px; height: 40px; }
+.passe-nome { text-align: center; }
+.passe-qtd { position: absolute; right: 5px; top: 4px; font: 800 11px var(--fonte-numero); color: var(--ouro-claro); }
+.passe-risco { font-size: 9.5px; color: #ffb3c0; text-transform: uppercase; letter-spacing: .06em; }
+.passe-quem { min-height: 52px; font-size: 15px; font-weight: 800; }
+
+/* =========================================================== fim pessoal: desistiu */
+#fim-individual.desistiu .fi-icone { color: #d8d2ec; }
+#fim-individual.desistiu h2 { color: #ece8f8; text-shadow: 0 4px 0 #4a4170, 0 7px 0 var(--sombra); }
+
+/* =========================================================== celular */
+@media (pointer: coarse), (max-width: 760px) {
+  .membro-passar { min-width: 44px; height: 44px; right: 4px; top: 4px; font-size: 20px; }
+  .sair-fundo, .passe-fundo { place-items: end center; padding: 0 0 env(safe-area-inset-bottom); }
+  .sair-folha, .passe-folha { width: 100%; max-height: 82dvh; padding: 16px 14px calc(14px + env(safe-area-inset-bottom)); }
+  .passe-lista { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+  .mira-painel .mira-passar { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .membro .ico-desconectado, .membro-passar, #hud-grupo .membro.recebe, .sair-desistir.confirmando { animation: none; }
+}
+
+/* =========================================================== HUD: correções do playtest (v3) */
+/* PC (> 1100 px): o grupo fica à direita do relógio (250 px no meio do topo) e da barra do chefe
+   sem passar por baixo deles: cards de largura fixa e, se não couberem, quebram numa 2ª linha à direita */
+@media (min-width: 1101px) {
+  #tela-jogo #hud-grupo { flex-wrap: wrap; justify-content: flex-end; gap: 8px; max-width: calc(50vw - 160px); }
+  #tela-jogo #hud-partida { max-width: calc(50vw - 160px); }
+  #tela-jogo #hud-grupo > .membro { width: 150px; min-width: 0; }
+  #tela-jogo #hud-chefe { width: min(300px, 46vw); }      /* a barra do chefe (sob o relógio) também não encosta nos cards */
+  #tela-jogo .membro .tempo-fora { white-space: normal; }
+}
+/* tablet: relógio mais estreito e card de largura fixa, para o "Grupo N" não ficar sob o relógio */
+@media (max-width: 1100px) and (min-width: 761px) and (min-height: 521px) {
+  #tela-jogo #hud-timer { width: 176px; }
+  #tela-jogo #hud-partida { max-width: calc(50vw - 110px); }
+  #tela-jogo #hud-grupo > .membro { width: 150px; min-width: 0; }
+}
+/* selo "zZ ausente" dentro do card (antes saía por cima, cortado pelo botão Grupo ou pela tela) */
+#tela-jogo .membro.ausente { padding-top: 18px; }
+#tela-jogo .membro .selo-ausente { top: 3px; left: 6px; right: auto; transform: none; animation: none; padding: 0 4px 1px; }
+/* celular: rótulo do relógio legível (11 px, até 2 linhas) e textos do HUD com 11 px ou mais */
+@media (max-width: 760px), (max-height: 520px) {
+  #tela-jogo #hud-timer { width: 150px; }
+  #tela-jogo #hud-timer .timer-rotulo {
+    font-size: 11px; letter-spacing: .5px; line-height: 1.15; white-space: normal;
+    display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical;
+  }
+  #tela-jogo #hud-partida { font-size: 11px; max-width: calc(50vw - 88px); }
+  #tela-jogo .membro { font-size: 11px; }
+  #tela-jogo #hud-mao .mc-slot-nome { font-size: 11px; }
+  /* com a barra do chefe (sob o relógio), o card do grupo desce para não ficar por baixo dela */
+  #tela-jogo:has(#hud-chefe:not(.oculta)) #hud-grupo { top: 100px; }
+}
+/* toque: botões da dica e do espectador (◀ ▶) com 44 px */
+@media (pointer: coarse), (max-width: 760px) {
+  .dica-botoes button { min-height: 44px; }
+  .dica-botoes .dica-ok { min-width: 88px; }
+  #faixa-espectador .fe-ant, #faixa-espectador .fe-prox { min-width: 44px; min-height: 44px; }
+  #faixa-espectador { flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 16px); }
+}

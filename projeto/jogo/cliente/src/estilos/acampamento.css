@@ -1,0 +1,47 @@
+/* Acampamento: a maleta (mochila) e o baú lado a lado, no mesmo esqueleto das telas internas. */
+.tela-acampamento { gap: 14px; }
+.acamp-lema { margin: -6px 0 0; color: var(--apagado); font-family: var(--fonte-serifa); font-style: italic; letter-spacing: .02em; }
+.acamp-lema b { color: var(--texto); font-style: normal; }
+.acamp-lema .perigo { color: #ff8d9a; }
+
+.acamp-palco { position: relative; display: flex; justify-content: center; align-items: center; gap: clamp(26px, 4vw, 56px);
+  flex: 1; min-height: 0; padding: 10px 0 6px; }
+.acamp-palco > .carregando, .acamp-palco > .aviso-servidor { margin-top: 8vh; }
+
+.acamp-mochila { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 18px 26px 20px;
+  background: radial-gradient(circle at 50% 0, #f5a13a1f, transparent 55%), var(--painel); }
+.acamp-mochila .titulo-secao, .acamp-bau .mc-lista-titulo { margin: 0; align-self: stretch; }
+.acamp-ocupacao { margin-left: auto; order: 2; color: var(--ouro-claro); font-size: 14px; letter-spacing: 0; text-transform: none; }
+.acamp-mochila .titulo-secao::after { order: 1; }
+.acamp-mochila .mc-grade-moldura { margin: 6px 6px 4px; }
+.acamp-medidor { align-self: stretch; height: 8px; margin-top: 4px; background: var(--painel-2); box-shadow: 0 0 0 2px var(--sombra), inset 0 3px 0 #00000066; }
+.acamp-medidor > span { display: block; height: 100%; background: linear-gradient(180deg, var(--ouro-claro) 0 35%, var(--ouro) 35%);
+  transition: width 400ms var(--curva); }
+.acamp-medidor.cheio > span { background: linear-gradient(180deg, #ff9cad 0 35%, var(--ataque) 35%); }
+.acamp-pe-mochila { display: flex; align-items: center; gap: 16px; align-self: stretch; flex-wrap: wrap; }
+.acamp-pe-mochila .mc-bolso { flex: 1 1 220px; max-width: 340px; }
+.acamp-pe-mochila .acamp-nota { flex: 1 1 220px; }
+.acamp-nota { max-width: 360px; margin: 0; color: var(--apagado); font-size: 13px; line-height: 1.5; }
+.acamp-nota .mc-risco-selo { vertical-align: 1px; margin: 0 2px; }
+
+.acamp-bau { padding: 18px 20px 14px; min-width: 0; }
+.acamp-bau .mc-lista { min-width: 0; }
+.acamp-bau .mc-casas { max-height: min(400px, 46vh); }
+
+.acamp-rodape { display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; flex-wrap: wrap; }
+.acamp-atalhos { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0; font-size: 12.5px; flex: 1 1 520px; }
+.acamp-atalhos kbd { margin: 0 2px; }
+.acamp-atalhos b { color: var(--texto); }
+
+@media (max-width: 1100px) {
+  .acamp-palco { flex-direction: column; align-items: center; }
+}
+@media (max-height: 760px) {
+  .acamp-lema { display: none; }
+  .acamp-mochila { padding: 14px 20px 16px; gap: 10px; }
+}
+
+/* expedição em andamento: a mochila está em campo (o servidor não deixa mexer daqui) */
+.acamp-em-partida { display: flex; align-items: center; gap: 12px; align-self: center; max-width: 820px; padding: 10px 16px; font-size: 14px;
+  background: #3b2a17f2; box-shadow: 0 0 0 3px var(--ouro), 0 0 0 6px var(--sombra); }
+.acamp-em-partida b { color: var(--ouro-claro); }

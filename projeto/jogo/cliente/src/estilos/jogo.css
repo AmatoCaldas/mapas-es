@@ -1,0 +1,92 @@
+/* Tela da partida — só visual: a estrutura e os IDs são do hud.ts / partida.ts / fim.ts. */
+#tela-jogo { display: block; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #241f38, var(--fundo) 75%); }
+#tela-jogo.oculta { display: none; }
+#canvas { position: absolute; inset: 0; overflow: hidden; }   /* o canvas em px físicos pode passar uma fração de px */
+#tela-jogo::after { /* vinheta por cima do mapa, sem pegar clique */
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+  background: radial-gradient(ellipse at 50% 50%, transparent 55%, #0b091199 100%);
+}
+#tela-jogo > :not(#canvas) { z-index: 2; }
+
+/* painéis do HUD: moldura pixel translúcida */
+#hud-topo { position: absolute; top: 14px; left: 14px; right: 14px; display: flex; justify-content: space-between; align-items: flex-start;
+  pointer-events: none; gap: 14px; }
+#hud-partida, #hud-grupo > div {
+  --cor-borda: var(--borda); background: #1d1a2ce6; box-shadow: var(--moldura); padding: 9px 13px; backdrop-filter: blur(2px);
+}
+#hud-partida { font-size: 14px; line-height: 1.5; }
+#hud-partida b { font-family: var(--fonte-titulo); font-size: var(--fp1); letter-spacing: calc(var(--px-fonte) * 2); text-transform: uppercase; color: var(--ouro-claro); }
+#hud-partida .fase { font-weight: 800; color: var(--ouro); letter-spacing: .04em; }
+#hud-grupo { display: flex; gap: 14px; }
+.membro { font-size: 12px; min-width: 140px; line-height: 1.45; transition: box-shadow var(--medio); }
+.membro.eu { --cor-borda: var(--ouro) !important; }
+.membro b { font-size: 13.5px; } .membro .classe { color: var(--apagado); }
+.barra { height: 8px; margin: 5px 0 4px; background: #0e0c16; box-shadow: 0 0 0 2px var(--sombra), inset 0 2px 0 #00000080; overflow: hidden; }
+.barra > span { display: block; height: 100%; background: linear-gradient(180deg, #8af0a8 0 35%, var(--suporte) 35%); transition: width 400ms var(--curva); }
+.pips { letter-spacing: 2px; color: var(--ouro); }
+.pronto-ok { color: var(--suporte); font-weight: 700; }
+
+/* registro: as linhas mais antigas esmaecem */
+#hud-log { position: absolute; left: 16px; bottom: 160px; width: 340px; font-size: 12.5px; color: #d9d4ea; display: flex; flex-direction: column;
+  gap: 3px; pointer-events: none; text-shadow: 1px 1px 0 #000, -1px 0 0 #000, 0 -1px 0 #000; }
+#hud-log > div { animation: log-entra var(--medio) var(--curva) both; }
+#hud-log > div:nth-last-child(n+4) { opacity: .7; } #hud-log > div:nth-last-child(n+6) { opacity: .45; }
+@keyframes log-entra { from { opacity: 0; transform: translateX(-10px); } }
+
+/* mão de cartas */
+#hud-mao { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; }
+.carta {
+  width: 106px; height: 132px; padding: 7px 8px; display: flex; flex-direction: column; gap: 3px; position: relative;
+  color: var(--tinta); font-size: 11px; user-select: none; cursor: grab;
+  background: radial-gradient(circle at 25% 10%, #ffffff66, transparent 45%), var(--pergaminho);
+  box-shadow: 0 -3px 0 0 var(--contorno), 0 3px 0 0 var(--contorno), -3px 0 0 0 var(--contorno), 3px 0 0 0 var(--contorno),
+    0 8px 0 0 #00000080;
+  transition: transform var(--rapido) var(--curva), box-shadow var(--rapido), filter var(--rapido);
+}
+.carta:hover:not(.inativa) { transform: translateY(-12px) rotate(-1.5deg);
+  box-shadow: 0 -3px 0 0 var(--ouro), 0 3px 0 0 var(--ouro), -3px 0 0 0 var(--ouro), 3px 0 0 0 var(--ouro), 0 16px 0 0 #00000066; }
+.carta .faixa { height: 6px; box-shadow: 0 2px 0 #00000026; }
+.carta.ATAQUE .faixa { background: var(--ataque); } .carta.DEFESA .faixa { background: var(--defesa); }
+.carta.SUPORTE .faixa { background: var(--suporte); }
+.carta b { font-family: var(--fonte-titulo); font-size: var(--fp1); line-height: 1.1; }
+.carta .valor { margin-top: auto; font-size: 23px; font-weight: 900; font-family: var(--fonte-numero); }
+.carta .valor small { font-family: var(--fonte-texto); font-size: 11px; font-weight: 700; }
+.carta .qtd { position: absolute; top: -10px; right: -10px; padding: 1px 7px; color: #fff; font-weight: 800; background: var(--contorno);
+  box-shadow: 0 0 0 2px var(--sombra); }
+.carta.inativa { filter: grayscale(.85) brightness(.7); cursor: not-allowed; }
+.fantasma { position: fixed; pointer-events: none; z-index: 50; opacity: .92; transform: translate(-50%, -60%) rotate(-5deg) scale(1.05); }
+
+/* terminar turno */
+#btn-pronto { position: absolute; right: 20px; bottom: 22px; padding: 15px 22px; font-size: 16px; letter-spacing: .06em; }
+#btn-pronto:not(:disabled) { animation: chama-turno 2.6s ease-in-out infinite; }
+
+/* barra de itens × "Terminar turno": a barra fica centrada e nunca passa por baixo do botão.
+   Em tela larga, ela deixa a reserva do botão dos dois lados; abaixo de 1600 px (ex.: 1280×720) o botão
+   sobe para cima da barra e ela usa a largura toda. Com itens demais, os slots encolhem e, no limite, a barra rola. */
+#tela-jogo { --reserva-pronto: 220px; }
+#hud-mao { max-width: calc(100vw - 2 * var(--reserva-pronto)); overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+@media (max-width: 1599px) {
+  #hud-mao { max-width: calc(100vw - 32px); }
+  #btn-pronto { bottom: 136px; }            /* barra: 86 px de slot + 20 de moldura + 14 de margem, e folga */
+}
+@keyframes chama-turno { 0%, 70%, 100% { filter: none; } 85% { filter: brightness(1.18); } }
+
+/* avisos */
+#toasts { position: absolute; top: 96px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 10px;
+  align-items: center; pointer-events: none; }
+.toast { --cor-borda: var(--ataque); padding: 9px 16px; font-size: 14px; font-weight: 700; background: #3b1730f2; box-shadow: var(--moldura);
+  animation: toast-entra 200ms var(--curva) both, some 4s forwards; }
+.toast.info { --cor-borda: var(--suporte); background: #173b26f2; }
+@keyframes toast-entra { from { transform: translateY(-12px) scale(.96); } }
+@keyframes some { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+
+/* fim de partida */
+#fim { position: absolute; inset: 0; z-index: 5; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 45%, #17141fb3, #0b0911f0 70%); animation: tela-entra 300ms var(--curva) both; }
+#fim.oculta { display: none; }
+#fim .painel { min-width: 360px; max-width: 520px; text-align: center; padding: 28px 34px 26px; background: var(--painel); box-shadow: var(--moldura);
+  --cor-borda: var(--ouro); animation: fim-entra 320ms var(--curva) both; }
+@keyframes fim-entra { from { transform: scale(.9) translateY(10px); opacity: 0; } }
+#fim h2 { font-size: var(--fp3); margin: 0 0 10px; letter-spacing: calc(var(--px-fonte) * 2); text-transform: uppercase; color: var(--ouro-claro);
+  text-shadow: 0 4px 0 var(--ouro-escuro), 0 8px 0 var(--sombra); }
+#fim p { color: var(--apagado); margin: 0 0 20px; }
