@@ -62,7 +62,7 @@ computador, abra uma janela anônima com outra conta.
 |---|---|
 | Infraestrutura de publicação (servidor, domínio, imagem Docker, scripts de implantação) | Informação sensível de operação |
 | Histórico do Git das versões v1, v2 e v3 | Fica no repositório de desenvolvimento; os números medidos estão em [`engsoft/evolucao/evolucao.md`](engsoft/evolucao/evolucao.md) e a demonstração usa a cópia em `engsoft/demo/antes_v3/` |
-| Arte-fonte e notas internas de planejamento | Não são objeto do trabalho |
+| Notas internas de planejamento | Não são objeto do trabalho |
 
 O script [`engsoft/evolucao/medir.py`](engsoft/evolucao/medir.py) é o único que depende do histórico completo:
 ele extrai cada versão do Git para medir. O acesso ao repositório de desenvolvimento pode ser concedido ao

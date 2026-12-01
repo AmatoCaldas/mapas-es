@@ -1,0 +1,677 @@
+[
+ {
+  "id": 1,
+  "nome": "Lança de Gelo",
+  "icone": "pergaminho_gelo",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 2,
+  "nome": "Bola de Fogo",
+  "icone": "pergaminho_fogo",
+  "raridade": "RARO",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 3,
+  "nome": "Golpe de Espada",
+  "icone": "espada",
+  "raridade": "COMUM",
+  "forma": "#/#/#",
+  "largura": 1,
+  "altura": 3
+ },
+ {
+  "id": 4,
+  "nome": "Flecha Certeira",
+  "icone": "flecha_certeira",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 5,
+  "nome": "Martelo Sísmico",
+  "icone": "martelo",
+  "raridade": "RARO",
+  "forma": "###/.#.",
+  "largura": 3,
+  "altura": 2
+ },
+ {
+  "id": 6,
+  "nome": "Raio",
+  "icone": "pergaminho_raio",
+  "raridade": "RARO",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 7,
+  "nome": "Adaga Rápida",
+  "icone": "adaga",
+  "raridade": "COMUM",
+  "forma": "#/#",
+  "largura": 1,
+  "altura": 2
+ },
+ {
+  "id": 8,
+  "nome": "Chuva de Pedras",
+  "icone": "pergaminho_pedras",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 9,
+  "nome": "Sopro Gélido",
+  "icone": "pergaminho_vento",
+  "raridade": "RARO",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 10,
+  "nome": "Lâmina Sombria",
+  "icone": "lamina_sombria",
+  "raridade": "EPICO",
+  "forma": "#./##/#.",
+  "largura": 2,
+  "altura": 3
+ },
+ {
+  "id": 11,
+  "nome": "Escudo de Carvalho",
+  "icone": "escudo_carvalho",
+  "raridade": "COMUM",
+  "forma": "##/##",
+  "largura": 2,
+  "altura": 2
+ },
+ {
+  "id": 12,
+  "nome": "Muralha de Pedra",
+  "icone": "pergaminho_muralha",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 13,
+  "nome": "Barreira Arcana",
+  "icone": "pergaminho_barreira",
+  "raridade": "RARO",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 14,
+  "nome": "Armadura de Ferro",
+  "icone": "armadura",
+  "raridade": "RARO",
+  "forma": "##/##/##",
+  "largura": 2,
+  "altura": 3
+ },
+ {
+  "id": 15,
+  "nome": "Manto de Névoa",
+  "icone": "manto",
+  "raridade": "INCOMUM",
+  "forma": "#/#",
+  "largura": 1,
+  "altura": 2
+ },
+ {
+  "id": 16,
+  "nome": "Égide",
+  "icone": "egide",
+  "raridade": "LENDARIO",
+  "forma": ".#./###/.#.",
+  "largura": 3,
+  "altura": 3
+ },
+ {
+  "id": 17,
+  "nome": "Poção de Vida",
+  "icone": "pocao_vida",
+  "raridade": "INCOMUM",
+  "forma": "#/#",
+  "largura": 1,
+  "altura": 2
+ },
+ {
+  "id": 18,
+  "nome": "Bênção",
+  "icone": "pergaminho_bencao",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 19,
+  "nome": "Chá",
+  "icone": "cha",
+  "raridade": "COMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 20,
+  "nome": "Orvalho",
+  "icone": "orvalho",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 21,
+  "nome": "Elixir",
+  "icone": "elixir",
+  "raridade": "LENDARIO",
+  "forma": "##/#.",
+  "largura": 2,
+  "altura": 2
+ },
+ {
+  "id": 22,
+  "nome": "Canto Revigorante",
+  "icone": "pergaminho_canto",
+  "raridade": "RARO",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 23,
+  "nome": "Arco Curto",
+  "icone": "arco_curto",
+  "raridade": "COMUM",
+  "forma": "#/#/#",
+  "largura": 1,
+  "altura": 3
+ },
+ {
+  "id": 24,
+  "nome": "Flecha",
+  "icone": "flecha",
+  "raridade": "COMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 25,
+  "nome": "Flecha de Fogo",
+  "icone": "flecha_fogo",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 26,
+  "nome": "Flecha de Gelo",
+  "icone": "flecha_gelo",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 27,
+  "nome": "Besta",
+  "icone": "besta",
+  "raridade": "RARO",
+  "forma": "###/.#.",
+  "largura": 3,
+  "altura": 2
+ },
+ {
+  "id": 28,
+  "nome": "Virote",
+  "icone": "virote",
+  "raridade": "COMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 29,
+  "nome": "Cajado Arcano",
+  "icone": "cajado",
+  "raridade": "RARO",
+  "forma": "#/#/#/#",
+  "largura": 1,
+  "altura": 4
+ },
+ {
+  "id": 30,
+  "nome": "Cristal de Mana",
+  "icone": "cristal_mana",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 31,
+  "nome": "Lança",
+  "icone": "lanca",
+  "raridade": "INCOMUM",
+  "forma": "#/#/#/#",
+  "largura": 1,
+  "altura": 4
+ },
+ {
+  "id": 32,
+  "nome": "Machado de Guerra",
+  "icone": "machado",
+  "raridade": "RARO",
+  "forma": "#./##",
+  "largura": 2,
+  "altura": 2
+ },
+ {
+  "id": 33,
+  "nome": "Escudo Torre",
+  "icone": "escudo_torre",
+  "raridade": "EPICO",
+  "forma": "##/##/##",
+  "largura": 2,
+  "altura": 3
+ },
+ {
+  "id": 34,
+  "nome": "Lâmina do Rei",
+  "icone": "lamina_rei",
+  "raridade": "LENDARIO",
+  "forma": "###/.#./.#.",
+  "largura": 3,
+  "altura": 3
+ },
+ {
+  "id": 35,
+  "nome": "Erva Verde",
+  "icone": "erva_verde",
+  "raridade": "COMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 36,
+  "nome": "Erva Vermelha",
+  "icone": "erva_vermelha",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 37,
+  "nome": "Mistura Verde",
+  "icone": "mistura_verde",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 38,
+  "nome": "Mistura Vermelha",
+  "icone": "mistura_vermelha",
+  "raridade": "RARO",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 39,
+  "nome": "Bomba",
+  "icone": "bomba",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 40,
+  "nome": "Pólvora",
+  "icone": "polvora",
+  "raridade": "COMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 41,
+  "nome": "Antídoto",
+  "icone": "antidoto",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 42,
+  "nome": "Poção Grande",
+  "icone": "pocao_grande",
+  "raridade": "RARO",
+  "forma": "#/#",
+  "largura": 1,
+  "altura": 2
+ },
+ {
+  "id": 43,
+  "nome": "Garra do Dragão",
+  "icone": "garra_dragao",
+  "raridade": "LENDARIO",
+  "forma": "#.#/###",
+  "largura": 3,
+  "altura": 2
+ },
+ {
+  "id": 44,
+  "nome": "Moedas Antigas",
+  "icone": "moedas",
+  "raridade": "COMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 45,
+  "nome": "Rubi",
+  "icone": "rubi",
+  "raridade": "RARO",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 46,
+  "nome": "Cálice de Ouro",
+  "icone": "calice",
+  "raridade": "EPICO",
+  "forma": "###/.#.",
+  "largura": 3,
+  "altura": 2
+ },
+ {
+  "id": 47,
+  "nome": "Coroa do Rei Goblin",
+  "icone": "coroa_goblin",
+  "raridade": "LENDARIO",
+  "forma": "#.#/###",
+  "largura": 3,
+  "altura": 2
+ },
+ {
+  "id": 48,
+  "nome": "Mangual",
+  "icone": "mangual",
+  "raridade": "INCOMUM",
+  "forma": "#./##/.#",
+  "largura": 2,
+  "altura": 3
+ },
+ {
+  "id": 49,
+  "nome": "Chicote",
+  "icone": "chicote",
+  "raridade": "COMUM",
+  "forma": "##/.#",
+  "largura": 2,
+  "altura": 2
+ },
+ {
+  "id": 50,
+  "nome": "Foice",
+  "icone": "foice",
+  "raridade": "RARO",
+  "forma": "##/#./#.",
+  "largura": 2,
+  "altura": 3
+ },
+ {
+  "id": 51,
+  "nome": "Arco Longo",
+  "icone": "arco_longo",
+  "raridade": "RARO",
+  "forma": "#/#/#/#",
+  "largura": 1,
+  "altura": 4
+ },
+ {
+  "id": 52,
+  "nome": "Adagas de Arremesso",
+  "icone": "adagas_de_arremesso",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 53,
+  "nome": "Tridente",
+  "icone": "tridente",
+  "raridade": "EPICO",
+  "forma": "#.#/###/.#.",
+  "largura": 3,
+  "altura": 3
+ },
+ {
+  "id": 54,
+  "nome": "Maça Estrela",
+  "icone": "maca_estrela",
+  "raridade": "INCOMUM",
+  "forma": "##/.#",
+  "largura": 2,
+  "altura": 2
+ },
+ {
+  "id": 55,
+  "nome": "Pergaminho de Teleporte",
+  "icone": "pergaminho_de_teleporte",
+  "raridade": "RARO",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 56,
+  "nome": "Pergaminho de Raízes",
+  "icone": "pergaminho_de_raizes",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 57,
+  "nome": "Pergaminho do Lobo Espiritual",
+  "icone": "pergaminho_do_lobo_espiritual",
+  "raridade": "EPICO",
+  "forma": "#/#",
+  "largura": 1,
+  "altura": 2
+ },
+ {
+  "id": 58,
+  "nome": "Pergaminho do Tremor",
+  "icone": "pergaminho_do_tremor",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 59,
+  "nome": "Pergaminho de Ressurgir",
+  "icone": "pergaminho_de_ressurgir",
+  "raridade": "EPICO",
+  "forma": "#/#",
+  "largura": 1,
+  "altura": 2
+ },
+ {
+  "id": 60,
+  "nome": "Pergaminho de Revelar",
+  "icone": "pergaminho_de_revelar",
+  "raridade": "COMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 61,
+  "nome": "Bomba de Fumaça",
+  "icone": "bomba_de_fumaca",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 62,
+  "nome": "Pergaminho do Espelho",
+  "icone": "pergaminho_do_espelho",
+  "raridade": "RARO",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 63,
+  "nome": "Poção de Velocidade",
+  "icone": "pocao_de_velocidade",
+  "raridade": "INCOMUM",
+  "forma": "#/#",
+  "largura": 1,
+  "altura": 2
+ },
+ {
+  "id": 64,
+  "nome": "Poção de Força",
+  "icone": "pocao_de_forca",
+  "raridade": "RARO",
+  "forma": "#/#",
+  "largura": 1,
+  "altura": 2
+ },
+ {
+  "id": 65,
+  "nome": "Óleo de Fogo",
+  "icone": "oleo_de_fogo",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 66,
+  "nome": "Veneno de Aranha",
+  "icone": "veneno_de_aranha",
+  "raridade": "COMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 67,
+  "nome": "Flecha Venenosa",
+  "icone": "flecha_venenosa",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 68,
+  "nome": "Amuleto do Vento",
+  "icone": "amuleto_do_vento",
+  "raridade": "RARO",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 69,
+  "nome": "Anel da Vida",
+  "icone": "anel_da_vida",
+  "raridade": "RARO",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 70,
+  "nome": "Amuleto do Curandeiro",
+  "icone": "amuleto_do_curandeiro",
+  "raridade": "INCOMUM",
+  "forma": "#",
+  "largura": 1,
+  "altura": 1
+ },
+ {
+  "id": 71,
+  "nome": "Pedra do Caçador",
+  "icone": "pedra_do_cacador",
+  "raridade": "EPICO",
+  "forma": "##/.#",
+  "largura": 2,
+  "altura": 2
+ },
+ {
+  "id": 72,
+  "nome": "Talismã da Sorte",
+  "icone": "talisma_da_sorte",
+  "raridade": "LENDARIO",
+  "forma": "#.#/.#.",
+  "largura": 3,
+  "altura": 2
+ },
+ {
+  "id": 73,
+  "nome": "Ídolo de Jade",
+  "icone": "idolo_de_jade",
+  "raridade": "RARO",
+  "forma": "#/#",
+  "largura": 1,
+  "altura": 2
+ },
+ {
+  "id": 74,
+  "nome": "Tapeçaria Antiga",
+  "icone": "tapecaria_antiga",
+  "raridade": "EPICO",
+  "forma": "####",
+  "largura": 4,
+  "altura": 1
+ },
+ {
+  "id": 75,
+  "nome": "Ovo de Dragão",
+  "icone": "ovo_de_dragao",
+  "raridade": "LENDARIO",
+  "forma": "##/##",
+  "largura": 2,
+  "altura": 2
+ }
+]

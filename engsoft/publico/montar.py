@@ -25,6 +25,7 @@ PERMITIDOS = [
     "projeto/jogo/docs/qualidade",
     "projeto/jogo/servidor",                 # o jogo: motor, migrações e testes
     "projeto/jogo/cliente",                  # o jogo: cliente Phaser + testes
+    "projeto/jogo/arte",                     # catálogo de ícones lido pelos testes de itens
     "projeto/sql",                           # entregas 01–07 do curso (o migrar.py aplica antes das do jogo)
     "projeto/jogo/ARQUITETURA_V3.md",        # contrato de mensagens e rotas (ADR-0003, ADR-0007)
     ".github/workflows/ci.yml",              # o CI roda de verdade no recorte
